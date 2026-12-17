@@ -1,0 +1,20 @@
+# Vendor documentation that must never be published
+Quectel 5g modem commands/
+*.pdf
+
+# Built packages are attached to GitHub Releases instead
+dist/
+Releases/
+
+# Local-only guides, not part of the repository
+guides/
+
+# Raw screenshots contain sensitive info (IMEI, phone numbers, etc.) - never publish.
+# Public versions live in redacted-screenshots/ and are referenced by README.md.
+/screenshots/
+
+# Scratch files from release / inspection work
+.tmp_*
+
+# Backup of pre-redaction git history (contains old screenshots) - delete when comfortable
+.git-old-backup/

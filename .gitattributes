@@ -1,0 +1,2 @@
+# Shell scripts break on the router with Windows line endings
+* text=auto eol=lf

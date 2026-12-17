@@ -1,0 +1,130 @@
+# luci-app-modem-dashboard
+
+A LuCI status page for Quectel 5G modems on X-WRT and OpenWrt. Monitor signal quality, manage bands, read SMS messages, and configure your modem from the browser.
+
+## About This Project
+
+I built this while setting up DIY 5G home internet. I wanted to manage my modem's settings from the browser instead of installing the manufacturer's desktop software, and there weren't many good web UI tools for talking to 5G modems over AT commands.
+
+This plugin gives you a browser-based interface to:
+- Change bands (4G LTE / 5G) and switch network modes
+- Read cell tower info in real time for troubleshooting coverage
+- Manage modem settings like USB network mode, and read SMS messages
+
+No proprietary software required. Works on X-WRT and OpenWrt with LuCI.
+
+Verified working on X-WRT-docker 26.10_b202611201234 (Stonking).
+
+## Screenshots
+
+When the LuCI sidebar navigation is active, find the Modem Dashboard under Status at the top of the menu.
+
+### Overview Tab
+Shows connection type (5G SA / NSA / 4G LTE), signal bars, SINR/RSRP/RSRQ metrics, operator info, cell details including gNodeB ID on 5G SA, and modem temperature.
+
+![Overview Tab](redacted-screenshots/overview-redacted.png)
+
+### Network Mode and Bands Tab
+Choose network mode (Automatic, 5G SA only, 4G LTE only), toggle individual bands for carrier aggregation, and switch USB network mode (RMNET/QMI, ECM, MBIM, RNDIS).
+
+![Network Mode and Bands](redacted-screenshots/network-mode-and-bands.png)
+
+### Messages Tab
+View stored SMS messages with phone numbers masked by default. Long multipart messages are automatically joined. Storage usage indicator shows how full the modem's message store is.
+
+![Messages Tab](redacted-screenshots/messages.png)
+
+### Settings Tab
+Configure polling interval (default: 5 seconds), select the AT command port, and manage other plugin settings.
+
+![Settings Tab](redacted-screenshots/settings.png)
+
+### AT Commands
+
+Send and receive AT commands on the modem directly from the browser. For debugging, advanced configuration, or running commands not yet exposed in the dashboard UI.
+
+![AT Commands](redacted-screenshots/at-commands.png)
+
+## Features
+
+| Feature | Description |
+|---------|-------------|
+| Connection Type | Detects and displays 5G SA, 5G NSA, or 4G LTE connection |
+| Signal Quality | SINR, RSRP, RSRQ (5G) / RSSI (LTE), with signal bars and quality rating |
+| Serving Band & CA | Shows the current serving band plus any carrier-aggregation bands |
+| Operator Info | Displays operator name and SIM status |
+| Cell Details | Includes gNodeB ID on 5G SA, cell ID, tracking area code |
+| Modem Temperature | On-demand temperature check via AT+QTEMP |
+| Network Mode & Bands | Select Automatic / 5G SA only / 4G LTE only; toggle individual bands |
+| USB Network Mode | Switch between RMNET (QMI), ECM, MBIM, and RNDIS modes |
+| SMS Messages | Read stored messages with PDU decoding for all character sets |
+| Auto Port Detection | Automatically finds the correct AT command port on Quectel modems |
+| Real-time Updates | Status page refreshes every 5 seconds (configurable) |
+| AT Command Console | Send custom AT commands from the browser; character-whitelisted input, executed locally via rpcd |
+
+## Installation
+
+The packages are `.apk` files. X-WRT 26.x / OpenWrt 24.10+ use the `apk` package manager. Replace `192.168.1.1` below with your router's LAN address.
+
+### Modem Dashboard
+
+1. Download [`luci-app-modem-dashboard-1.7.0-r1.apk`](https://github.com/Marshall-Wagner/luci-app-modem-dashboard/releases/latest) from the releases page (or build it yourself from this repository).
+2. Copy it to the router. OpenWrt's SSH server has no SFTP support, so `scp` needs the legacy-mode flag `-O`:
+
+   ```sh
+   scp -O luci-app-modem-dashboard-1.7.0-r1.apk root@192.168.1.1:/tmp/
+   ```
+
+3. Install it:
+
+   ```sh
+   ssh root@192.168.1.1 "apk add --allow-untrusted /tmp/luci-app-modem-dashboard-*.apk"
+   ```
+
+4. Log out of LuCI and back in. **Modem Dashboard** appears under **Status**.
+
+The dashboard depends on `sms-tool` (SMS + AT commands). If `apk` reports it missing, copy a matching `sms-tool` apk to `/tmp` as well and install both files in one command.
+
+### qmi-guard (optional companion package)
+
+[qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) keeps the modem from dropping off the USB bus. Install its two apks (`qmi-guard-*.apk`, `luci-app-qmi-guard-*.apk`) the same way: copy them to `/tmp` with `scp -O`, then install with `apk add --allow-untrusted`. Run `qmi-guard` once over SSH to verify. Full details, checks, and troubleshooting are in its [README](https://github.com/Marshall-Wagner/qmi-guard).
+
+> **Note:** installed packages do not survive a firmware reflash, so repeat these steps after flashing. A plain-text copy of these instructions is also kept in [`instructions.txt`](instructions.txt) for easy copying.
+
+## Privacy & Security
+
+- IMEI is masked by default, shown in full only after you press Show, so it stays out of screenshots. The reveal is per browser session and nothing is stored. The plugin only reads the IMEI and has no way to change it.
+- Phone numbers are partially masked until you expand a message, keeping login codes and numbers out of screenshots.
+- Custom AT commands can be sent from the AT Commands tab. Input is restricted to alphanumeric characters and common punctuation, every request is served locally by rpcd on your router, and no command content or modem data ever leaves the device.
+
+## How It Works
+
+### Reading Data (Read-Only)
+
+| Feature | AT Command(s) |
+|---------|---------------|
+| Connection type, signal quality | AT+QENG="servingcell" |
+| Bands | AT+QENG="servingcell", AT+QNWINFO, AT+QCAINFO |
+| Operator | AT+QSPN, then AT+COPS? |
+| Network mode setting | AT+QNWPREFCFG="mode_pref" |
+| Enabled bands | AT+QNWPREFCFG="lte_band", "nsa_nr5g_band", "nr5g_band" |
+| Bands offered as checkboxes | AT+QNWPREFCFG="policy_band", then "ue_capability_band" |
+| gNodeB ID (5G SA only) | AT+QNWCFG="nr5g_cell_id" |
+| Temperature | AT+QTEMP |
+| Model, firmware, SIM status | ATI, AT+CPIN? |
+| IMEI | AT+CGSN |
+| Messages | AT+CMGL=4 in PDU mode, decoded in the browser; storage use from AT+CPMS? |
+
+### Writing Data (Controlled)
+
+| Feature | AT Command(s) | Notes |
+|---------|---------------|-------|
+| Network mode & bands | AT+QNWPREFCFG="mode_pref", "lte_band", etc. | Applied immediately, saved permanently by modem |
+| USB network mode | AT+QCFG="usbnet",<mode> | Modem restarts to apply; router interface must be reconfigured |
+| Custom AT commands | Any command typed in the AT Commands tab | Character-whitelisted input; executed locally via rpcd on the router |
+
+Note: AT+QTEMP and AT+QCAINFO are not in Quectel's official AT command manual. Their parsers are deliberately tolerant. If the modem rejects either command, the page continues without that information.
+
+## Acknowledgments
+
+The AT command console, USB network mode switching, and cellular connection reporting in this dashboard were inspired by GL.iNet's router interface for their 5G modems. This project is an independent implementation for X-WRT and OpenWrt and is not affiliated with or endorsed by GL.iNet.

@@ -1,0 +1,3 @@
+config modem_dashboard 'main'
+	option device 'auto'
+	option interval '5'

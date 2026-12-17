@@ -1,0 +1,794 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "RMNET (QMI, raw IP)"
+msgstr "RMNET（QMI，原始 IP）"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem appears as a wwan device. The router's modem interface must use the QMI protocol."
+msgstr "调制解调器显示为 wwan 设备。路由器的调制解调器接口必须使用 QMI 协议。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "ECM (CDC Ethernet)"
+msgstr "ECM（CDC 以太网）"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem appears as an Ethernet adapter. The router's modem interface must use DHCP client."
+msgstr "调制解调器显示为以太网适配器。路由器的调制解调器接口必须使用 DHCP 客户端。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "MBIM"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem appears as a wwan device. The router's modem interface must use the MBIM protocol."
+msgstr "调制解调器显示为 wwan 设备。路由器的调制解调器接口必须使用 MBIM 协议。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "MBIM can be less reliable than the other modes on some routers. Use RMNET or ECM unless you know you need it."
+msgstr "在某些路由器上，MBIM 可能不如其他模式可靠。除非确实需要，请使用 RMNET 或 ECM。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "RNDIS"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Automatic"
+msgstr "自动"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Uses 5G SA, 5G NSA or 4G LTE, whichever is available. 5G NSA needs this setting because it also uses LTE."
+msgstr "使用可用的 5G SA、5G NSA 或 4G LTE。5G NSA 需要此设置，因为它也使用 LTE。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G SA only"
+msgstr "仅 5G SA"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Never falls back to 4G. Without a 5G SA signal the modem has no service."
+msgstr "不会回落到 4G。没有 5G SA 信号时，调制解调器将无服务。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "4G LTE only"
+msgstr "仅 4G LTE"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Stays on 4G and does not use 5G."
+msgstr "保持在 4G，不使用 5G。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G SA bands"
+msgstr "5G SA 频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G SA is turned off on this modem, so these bands cannot be changed."
+msgstr "此调制解调器已关闭 5G SA，因此无法更改这些频段。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G NSA bands"
+msgstr "5G NSA 频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G NSA is turned off on this modem, so these bands cannot be changed."
+msgstr "此调制解调器已关闭 5G NSA，因此无法更改这些频段。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "4G LTE bands"
+msgstr "4G LTE 频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The settings were not valid, so nothing was sent to the modem."
+msgstr "设置无效，因此未向调制解调器发送任何内容。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Another request is using the modem. Try again in a moment."
+msgstr "另一个请求正在使用调制解调器。请稍后重试。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem did not respond. This page now shows the settings it last reported."
+msgstr "调制解调器没有响应。此页面现在显示它上次报告的设置。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "No Quectel modem was found. Check the AT port on the Settings tab."
+msgstr "未找到 Quectel 调制解调器。请在“设置”选项卡中检查 AT 端口。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "sms-tool is not installed."
+msgstr "未安装 sms-tool。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem's network connection is on PCIe, so this USB setting does not apply and the modem was not restarted."
+msgstr "调制解调器的网络连接使用 PCIe，因此此 USB 设置不适用，调制解调器未重启。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "This modem did not report its band settings."
+msgstr "此调制解调器未报告其频段设置。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The plugin backend is not responding. If you have just installed this version, log out and back in."
+msgstr "插件后端没有响应。如果刚刚安装了此版本，请注销后重新登录。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Network mode"
+msgstr "网络模式"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Currently set to: %s"
+msgstr "当前设置：%s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "unknown"
+msgstr "未知"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "%d of %d selected"
+msgstr "已选择 %d / %d"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Select all"
+msgstr "全选"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Clear"
+msgstr "清除"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Apply changes"
+msgstr "应用更改"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Restore all bands and Automatic"
+msgstr "恢复所有频段并设为自动"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "USB network mode"
+msgstr "USB 网络模式"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "This can only be changed when the modem's network connection is on USB."
+msgstr "只有当调制解调器的网络连接使用 USB 时才能更改。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switch mode and restart modem"
+msgstr "切换模式并重启调制解调器"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem is already in that mode, so there is nothing to change."
+msgstr "调制解调器已处于该模式，无需更改。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switch and restart"
+msgstr "切换并重启"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switch USB network mode?"
+msgstr "切换 USB 网络模式？"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "New mode: "
+msgstr "新模式："
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem restarts now, and your internet connection drops for about a minute."
+msgstr "调制解调器将立即重启，互联网连接将中断约一分钟。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "You will have no internet afterwards until the router's modem interface matches the new mode, including its protocol and device name."
+msgstr "之后在路由器的调制解调器接口与新模式匹配（包括协议和设备名）之前，您将无法上网。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem's serial ports are re-created too. If the router cannot see them after the restart, this page cannot switch the mode back."
+msgstr "调制解调器的串口也会重新创建。如果重启后路由器检测不到它们，此页面将无法切换回原模式。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "I understand that I may lose internet until I reconfigure the router."
+msgstr "我了解在重新配置路由器之前可能无法上网。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Cancel"
+msgstr "取消"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switching..."
+msgstr "正在切换..."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Sending the new mode to the modem."
+msgstr "正在将新模式发送到调制解调器。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem is restarting in the new mode. This usually takes about a minute."
+msgstr "调制解调器正在以新模式重启，通常需要大约一分钟。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem did not accept the new USB network mode, so it was not restarted."
+msgstr "调制解调器未接受新的 USB 网络模式，因此未重启。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Select at least one band in: %s"
+msgstr "请在以下分组中至少选择一个频段：%s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Those are already the modem's settings, so there is nothing to change."
+msgstr "调制解调器已经是这些设置，无需更改。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem may disconnect from the network while it applies this, usually for up to a minute. You can still reach this page over your LAN to change it back."
+msgstr "应用期间调制解调器可能会断开网络，通常最多一分钟。您仍可通过局域网访问此页面以改回设置。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "You are connected on %s, which this turns off. The modem will have to find another band."
+msgstr "您当前连接在 %s 上，此更改会将其关闭。调制解调器需要寻找其他频段。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Apply these changes?"
+msgstr "应用这些更改？"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem saves these settings permanently, so they stay in place after a restart."
+msgstr "调制解调器会永久保存这些设置，重启后仍然有效。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Apply"
+msgstr "应用"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Applying..."
+msgstr "正在应用..."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Sending the new settings to the modem."
+msgstr "正在将新设置发送到调制解调器。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Saved. Check the Overview tab to see the modem reconnect."
+msgstr "已保存。请在“概览”选项卡中查看调制解调器重新连接。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem did not apply the new %s. This page now shows its current setting."
+msgstr "调制解调器未应用新的“%s”。此页面现在显示其当前设置。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Settings applied before that one were kept."
+msgstr "在此之前已应用的设置已保留。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Network Mode and Bands"
+msgstr "网络模式和频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Choose which networks and bands the modem may use. Nothing changes until you click Apply changes and confirm."
+msgstr "选择调制解调器可使用的网络和频段。在点击“应用更改”并确认之前，不会做任何更改。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The modem did not respond. Try again in a moment."
+msgstr "调制解调器没有响应。请稍后重试。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Modem Dashboard Settings"
+msgstr "调制解调器面板设置"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "AT port"
+msgstr "AT 端口"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "The serial port used to query the modem. Automatic detection looks for the port that answers as a Quectel modem."
+msgstr "用于查询调制解调器的串口。自动检测会查找以 Quectel 调制解调器身份应答的端口。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Detect automatically"
+msgstr "自动检测"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Enter \"auto\" or a device path such as /dev/ttyUSB2"
+msgstr "请输入 \"auto\" 或设备路径，例如 /dev/ttyUSB2"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Refresh interval"
+msgstr "刷新间隔"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Seconds between signal updates on the Overview page."
+msgstr "“概览”页面上信号更新的间隔秒数。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "SIM card"
+msgstr "SIM 卡"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "modem memory"
+msgstr "调制解调器存储"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The modem could not list messages. Check that a SIM card is inserted."
+msgstr "调制解调器无法列出短信。请检查是否已插入 SIM 卡。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Binary message, not shown"
+msgstr "二进制短信，不显示"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Hidden"
+msgstr "已隐藏"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "New"
+msgstr "新"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d of %d parts received"
+msgstr "已收到 %d / %d 部分"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Extra copies stored: %d"
+msgstr "额外存储的副本：%d"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Could not be read"
+msgstr "无法读取"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Sent message or delivery report"
+msgstr "已发送短信或送达报告"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Part %d of %d"
+msgstr "第 %d 部分，共 %d 部分"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Single message"
+msgstr "单条短信"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Extra copy"
+msgstr "额外副本"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Hide messages"
+msgstr "隐藏短信"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Show messages"
+msgstr "显示短信"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Show joined messages"
+msgstr "显示合并后的短信"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Show stored entries"
+msgstr "显示存储记录"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Storage (%s): %d of %d entries used"
+msgstr "存储（%s）：已用 %d / %d 条"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Message storage is full, so new messages cannot arrive until some are deleted. This page cannot delete messages."
+msgstr "短信存储已满，在删除部分短信之前无法接收新短信。此页面无法删除短信。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The modem listed only %d of the %d stored entries."
+msgstr "调制解调器只列出了 %d 条（共存储 %d 条）。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Showing %d messages from %d stored entries."
+msgstr "显示 %d 条短信（来自 %d 条存储记录）。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d entries are parts of long messages and are shown joined."
+msgstr "其中 %d 条是长短信的分段，已合并显示。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d are extra copies of messages the network delivered more than once, shown only once."
+msgstr "%d 条是网络重复投递的短信副本，只显示一次。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d are sent messages or delivery reports, which are not shown."
+msgstr "%d 条是已发送短信或送达报告，不予显示。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d could not be read."
+msgstr "%d 条无法读取。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Every entry stored on the modem, in storage order. Each part of a long message, and each extra copy the network delivered, is a separate entry."
+msgstr "调制解调器上存储的所有记录，按存储顺序排列。长短信的每个分段以及网络额外投递的每个副本都是单独的一条记录。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "No messages"
+msgstr "没有短信"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Messages"
+msgstr "短信"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Text messages stored on the modem and SIM card, newest first. Message text is hidden until you show it. Loading this page marks new messages as read on the modem."
+msgstr "存储在调制解调器和 SIM 卡中的短信，最新的在前。短信内容在您显示之前处于隐藏状态。加载此页面会将新短信在调制解调器上标记为已读。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Refresh"
+msgstr "刷新"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Excellent"
+msgstr "极佳"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Good"
+msgstr "良好"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Fair"
+msgstr "一般"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Poor"
+msgstr "差"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Connected"
+msgstr "已连接"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Registered, idle"
+msgstr "已注册，空闲"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Limited service"
+msgstr "服务受限"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Searching for a network"
+msgstr "正在搜索网络"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Ready"
+msgstr "就绪"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Not inserted"
+msgstr "未插入"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "PIN required"
+msgstr "需要 PIN"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "PUK required"
+msgstr "需要 PUK"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Error"
+msgstr "错误"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G SA"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Standalone 5G"
+msgstr "独立组网 5G"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G NSA"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G with an LTE anchor"
+msgstr "以 LTE 为锚点的 5G"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "4G LTE"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "3G"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No service"
+msgstr "无服务"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No signal"
+msgstr "无信号"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "SIM: %s"
+msgstr "SIM：%s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Unknown operator"
+msgstr "未知运营商"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Bands"
+msgstr "频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Serving band"
+msgstr "服务频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Not available"
+msgstr "不可用"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G NR"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "LTE anchor"
+msgstr "LTE 锚点"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "LTE"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "SINR"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "dB"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "RSRP"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "dBm"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "RSRQ"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "RSSI"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Band"
+msgstr "频段"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Duplex"
+msgstr "双工"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Bandwidth"
+msgstr "带宽"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "MHz"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Channel (ARFCN)"
+msgstr "信道 (ARFCN)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Physical cell ID"
+msgstr "物理小区 ID"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Cell ID"
+msgstr "小区 ID"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "gNodeB ID"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Cell global ID (NCGI)"
+msgstr "全球小区 ID (NCGI)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Tracking area"
+msgstr "跟踪区"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "CQI"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "TX power"
+msgstr "发射功率"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Cell"
+msgstr "小区"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Hide"
+msgstr "隐藏"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Show"
+msgstr "显示"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G only (SA, as NSA also needs LTE)"
+msgstr "仅 5G（SA，因为 NSA 也需要 LTE）"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Model"
+msgstr "型号"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Firmware"
+msgstr "固件"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "IMEI"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "SIM"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Network mode setting"
+msgstr "网络模式设置"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Network code (PLMN)"
+msgstr "网络代码 (PLMN)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Modem"
+msgstr "调制解调器"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "sms-tool is not installed"
+msgstr "未安装 sms-tool"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "This plugin talks to the modem through sms-tool. Install it from System > Software, or run \"opkg install sms-tool\" over SSH (\"apk add sms-tool\" on newer releases)."
+msgstr "此插件通过 sms-tool 与调制解调器通信。请在“系统 > 软件包”中安装，或通过 SSH 运行 \"opkg install sms-tool\"（较新版本使用 \"apk add sms-tool\"）。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No Quectel modem found"
+msgstr "未找到 Quectel 调制解调器"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No serial port answered as a Quectel modem. Check that the modem is connected and its USB or PCIe serial driver is loaded, or choose the AT port in the Settings tab."
+msgstr "没有串口以 Quectel 调制解调器身份应答。请检查调制解调器是否已连接、其 USB 或 PCIe 串口驱动是否已加载，或在“设置”选项卡中选择 AT 端口。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The modem stopped responding"
+msgstr "调制解调器已停止响应"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The AT port did not answer. The modem may be restarting. This page keeps trying."
+msgstr "AT 端口没有应答。调制解调器可能正在重启。此页面会继续尝试。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The modem is busy"
+msgstr "调制解调器正忙"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Another request is using the AT port. This page keeps trying."
+msgstr "另一个请求正在使用 AT 端口。此页面会继续尝试。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Temperature not available"
+msgstr "温度不可用"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The modem gave no usable reply to AT+QTEMP."
+msgstr "调制解调器对 AT+QTEMP 没有给出可用的应答。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The plugin backend is not responding"
+msgstr "插件后端没有响应"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "If you have just installed this plugin, run \"/etc/init.d/rpcd restart\" on the router and reload this page."
+msgstr "如果刚刚安装了此插件，请在路由器上运行 \"/etc/init.d/rpcd restart\"，然后重新加载此页面。"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Updated %s"
+msgstr "更新于 %s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Hot"
+msgstr "过热"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Warm"
+msgstr "偏热"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Normal"
+msgstr "正常"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Hottest sensor (%s), checked at %s"
+msgstr "最热传感器（%s），检测时间 %s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "All sensors (%d)"
+msgstr "所有传感器（%d）"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Modem Dashboard"
+msgstr "调制解调器面板"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Modem temperature"
+msgstr "调制解调器温度"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Check temperature"
+msgstr "检测温度"
+
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Overview"
+msgstr "概览"
+
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Settings"
+msgstr "设置"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "AT Commands"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Send arbitrary AT commands directly to the modem. Use this for diagnostics or commands not covered by other tabs."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Command"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Response"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Please enter an AT command."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Invalid characters in command. Use only alphanumeric, spaces, and common punctuation."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Sent at %s"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Sending..."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Send"
+msgstr ""
+
+#: luci-app-modem-dashboard/root/usr/share/rpcd/acl.d/luci-app-modem-dashboard.json
+msgid "Grant access to the modem dashboard"
+msgstr "授予访问调制解调器面板的权限"

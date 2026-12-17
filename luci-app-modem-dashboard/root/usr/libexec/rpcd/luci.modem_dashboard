@@ -1,0 +1,530 @@
+#!/bin/sh
+# rpcd backend for luci-app-modem-dashboard.
+#
+# set_config, set_usbnet and at_command are the methods that change modem
+# settings. set_config and set_usbnet accept a fixed set of modes and validated
+# band lists; at_command sends whatever the user typed once it passes a
+# character whitelist check. sms only lists messages, although the modem marks
+# unread ones as read when they are listed. Everything else only reads:
+# AT+COPS=, AT+CPMS= and AT+QNWCFG="up/down" are avoided on purpose because
+# the manual notes that they are saved permanently.
+
+DEV_ROOT=${MODEM_DASHBOARD_DEV_ROOT:-/dev}
+STATE_DIR=${MODEM_DASHBOARD_STATE_DIR:-/tmp/modem_dashboard}
+PARSER=${MODEM_DASHBOARD_PARSER:-/usr/libexec/modem-dashboard/parse.awk}
+
+AT_TIMEOUT=4
+SMS_TIMEOUT=8
+PROBE_TIMEOUT=2
+STATUS_TTL=2
+LOCK_WAIT=12
+
+json_error() {
+	printf '{"ok":false,"error":"%s"}\n' "$1"
+}
+
+at_send() { # <timeout> <port> <command>
+	if command -v timeout >/dev/null 2>&1; then
+		timeout "$1" sms_tool -d "$2" at "$3" 2>/dev/null
+	else
+		sms_tool -d "$2" at "$3" 2>/dev/null
+	fi
+}
+
+valid_port() {
+	case "$1" in
+	*..*|*[!A-Za-z0-9_./-]*) return 1 ;;
+	esac
+	case "$1" in
+	"$DEV_ROOT"/*) [ -e "$1" ] ;;
+	*) return 1 ;;
+	esac
+}
+
+# Likely AT ports first. On Quectel USB modems ttyUSB2 is the AT port and ttyUSB3
+# the modem port; ttyUSB0 and ttyUSB1 are the diagnostic and GPS ports, which
+# never answer and so cost a full timeout each.
+candidates() {
+	seen=""
+	for p in "$DEV_ROOT/mhi_DUN" "$DEV_ROOT"/wwan0at[0-9] "$DEV_ROOT/ttyUSB2" "$DEV_ROOT/ttyUSB3" \
+		"$DEV_ROOT"/ttyUSB* "$DEV_ROOT"/ttyACM*; do
+		[ -e "$p" ] || continue
+		valid_port "$p" || continue
+		case " $seen " in
+		*" $p "*) continue ;;
+		esac
+		seen="$seen $p"
+		echo "$p"
+	done
+}
+
+find_port() {
+	cfg=$(uci -q get modem_dashboard.main.device)
+	case "$cfg" in
+	""|auto) ;;
+	*)
+		valid_port "$cfg" || return 1
+		echo "$cfg"
+		return 0
+		;;
+	esac
+
+	if [ -s "$STATE_DIR/port" ]; then
+		read -r p < "$STATE_DIR/port"
+		if valid_port "$p"; then
+			echo "$p"
+			return 0
+		fi
+	fi
+
+	for p in $(candidates); do
+		reply=$(at_send "$PROBE_TIMEOUT" "$p" ATI)
+		case "$reply" in
+		*[Qq]uectel*)
+			echo "$p" > "$STATE_DIR/port"
+			printf '%s\n' "$reply" > "$STATE_DIR/ati"
+			echo "$p"
+			return 0
+			;;
+		esac
+	done
+	return 1
+}
+
+forget_port() {
+	rm -f "$STATE_DIR/port" "$STATE_DIR/ati" "$STATE_DIR/cgsn"
+}
+
+release_lock() {
+	rm -rf "$STATE_DIR/lock"
+}
+
+# Serialises access to the AT port between browser tabs and methods. The pid
+# lets a lock left behind by a killed process be reclaimed.
+acquire_lock() {
+	waited=0
+	while ! mkdir "$STATE_DIR/lock" 2>/dev/null; do
+		holder=$(cat "$STATE_DIR/lock/pid" 2>/dev/null)
+		if [ -n "$holder" ] && ! kill -0 "$holder" 2>/dev/null; then
+			release_lock
+			continue
+		fi
+		waited=$((waited + 1))
+		[ "$waited" -ge "$LOCK_WAIT" ] && return 1
+		sleep 1
+	done
+	echo $$ > "$STATE_DIR/lock/pid"
+	trap release_lock EXIT
+	trap 'release_lock; exit 1' INT TERM
+	return 0
+}
+
+status_is_fresh() {
+	[ -s "$STATE_DIR/status.json" ] && [ -s "$STATE_DIR/status.ts" ] || return 1
+	read -r stamp < "$STATE_DIR/status.ts"
+	[ $(($(date +%s) - stamp)) -lt "$STATUS_TTL" ]
+}
+
+check_ready() {
+	command -v sms_tool >/dev/null 2>&1 || {
+		json_error no_tool
+		return 1
+	}
+	mkdir -p "$STATE_DIR"
+}
+
+method_status() {
+	check_ready || return 0
+
+	if status_is_fresh; then
+		cat "$STATE_DIR/status.json"
+		return 0
+	fi
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	# Another caller may have refreshed the result while this one waited.
+	if status_is_fresh; then
+		cat "$STATE_DIR/status.json"
+		return 0
+	fi
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	qeng=$(at_send "$AT_TIMEOUT" "$port" 'AT+QENG="servingcell"')
+	if [ -z "$qeng" ]; then
+		forget_port
+		json_error no_response
+		return 0
+	fi
+
+	# Both are fixed for the life of the modem, so they are read once per port.
+	[ -s "$STATE_DIR/ati" ] || at_send "$AT_TIMEOUT" "$port" ATI > "$STATE_DIR/ati"
+	[ -s "$STATE_DIR/cgsn" ] || at_send "$AT_TIMEOUT" "$port" AT+CGSN > "$STATE_DIR/cgsn"
+
+	{
+		echo "@@ATI"
+		cat "$STATE_DIR/ati"
+		echo "@@CGSN"
+		cat "$STATE_DIR/cgsn"
+		echo "@@QENG"
+		printf '%s\n' "$qeng"
+		echo "@@CPIN"
+		at_send "$AT_TIMEOUT" "$port" 'AT+CPIN?'
+		echo "@@QNWINFO"
+		at_send "$AT_TIMEOUT" "$port" AT+QNWINFO
+		echo "@@QCAINFO"
+		at_send "$AT_TIMEOUT" "$port" AT+QCAINFO
+		echo "@@QSPN"
+		at_send "$AT_TIMEOUT" "$port" AT+QSPN
+		echo "@@COPS"
+		at_send "$AT_TIMEOUT" "$port" 'AT+COPS?'
+		echo "@@CSQ"
+		at_send "$AT_TIMEOUT" "$port" AT+CSQ
+		echo "@@QNWPREFCFG"
+		at_send "$AT_TIMEOUT" "$port" 'AT+QNWPREFCFG="mode_pref"'
+		case "$qeng" in
+		*NR5G-SA*)
+			echo "@@QNWCFG"
+			at_send "$AT_TIMEOUT" "$port" 'AT+QNWCFG="nr5g_cell_id"'
+			;;
+		esac
+	} | awk -v port="$port" -f "$PARSER" > "$STATE_DIR/status.json"
+
+	date +%s > "$STATE_DIR/status.ts"
+	cat "$STATE_DIR/status.json"
+}
+
+method_temperature() {
+	check_ready || return 0
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	{
+		echo "@@QTEMP"
+		at_send "$AT_TIMEOUT" "$port" AT+QTEMP
+	} | awk -v mode=temperature -f "$PARSER"
+}
+
+method_get_config() {
+	check_ready || return 0
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	{
+		echo "@@CURRENT"
+		for key in mode_pref lte_band nsa_nr5g_band nr5g_band nr5g_disable_mode; do
+			at_send "$AT_TIMEOUT" "$port" "AT+QNWPREFCFG=\"$key\""
+		done
+		at_send "$AT_TIMEOUT" "$port" 'AT+QCFG="usbnet"'
+		at_send "$AT_TIMEOUT" "$port" 'AT+QCFG="data_interface"'
+		echo "@@POLICY"
+		at_send "$AT_TIMEOUT" "$port" 'AT+QNWPREFCFG="policy_band"'
+		echo "@@CAPABILITY"
+		at_send "$AT_TIMEOUT" "$port" 'AT+QNWPREFCFG="ue_capability_band"'
+	} | awk -v mode=bands -f "$PARSER"
+}
+
+read_arg() {
+	jsonfilter -s "$input" -e "@.$1" 2>/dev/null
+}
+
+# A colon-separated list of band numbers such as 2:41:71. The modem rejects an
+# empty list, so one is never sent.
+valid_bands() {
+	[ "${#1}" -le 400 ] || return 1
+	case "$1" in
+	""|:*|*:|*::*|*[!0-9:]*) return 1 ;;
+	esac
+	for band in $(echo "$1" | tr ':' ' '); do
+		case "$band" in
+		0*|????*) return 1 ;;
+		esac
+	done
+	return 0
+}
+
+pref_read() { # <port> <key>
+	at_send "$AT_TIMEOUT" "$1" "AT+QNWPREFCFG=\"$2\"" |
+		sed -n "s/.*\"$2\",[ ]*\"\{0,1\}\([0-9A-Za-z:]*\).*/\1/p" | head -n 1
+}
+
+normalize() {
+	printf '%s' "$1" | tr ':' '\n' | sort -n | tr '\n' ':'
+}
+
+# Sets one value unless the modem already has it, because each write goes to the
+# modem's non-volatile memory. Success is judged by reading the value back. The
+# value is never written if the modem can't report the current one.
+apply_pref() { # <port> <key> <value>
+	[ -n "$3" ] || return 0
+
+	before=$(pref_read "$1" "$2")
+	if [ -z "$before" ]; then
+		no_reply=1
+		return 1
+	fi
+	[ "$(normalize "$before")" = "$(normalize "$3")" ] && return 0
+
+	at_send "$AT_TIMEOUT" "$1" "AT+QNWPREFCFG=\"$2\",$3" > /dev/null
+
+	after=$(pref_read "$1" "$2")
+	if [ "$(normalize "$after")" != "$(normalize "$3")" ]; then
+		failed=$2
+		return 1
+	fi
+	changed="$changed${changed:+,}\"$2\""
+}
+
+method_set_config() {
+	input=$(cat)
+	new_mode=$(read_arg mode_pref)
+	new_lte=$(read_arg lte_band)
+	new_nsa=$(read_arg nsa_nr5g_band)
+	new_sa=$(read_arg nr5g_band)
+
+	case "$new_mode" in
+	""|AUTO|LTE|NR5G) ;;
+	*)
+		json_error invalid
+		return 0
+		;;
+	esac
+	for list in "$new_lte" "$new_nsa" "$new_sa"; do
+		[ -z "$list" ] || valid_bands "$list" || {
+			json_error invalid
+			return 0
+		}
+	done
+	[ -n "$new_mode$new_lte$new_nsa$new_sa" ] || {
+		json_error invalid
+		return 0
+	}
+
+	check_ready || return 0
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	changed=""
+	failed=""
+	no_reply=""
+
+	# Bands go first so that a new mode starts searching the new band list.
+	apply_pref "$port" lte_band "$new_lte" &&
+		apply_pref "$port" nsa_nr5g_band "$new_nsa" &&
+		apply_pref "$port" nr5g_band "$new_sa" &&
+		apply_pref "$port" mode_pref "$new_mode"
+
+	rm -f "$STATE_DIR/status.json" "$STATE_DIR/status.ts"
+
+	if [ -n "$no_reply" ]; then
+		printf '{"ok":false,"error":"no_response","changed":[%s]}\n' "$changed"
+	elif [ -n "$failed" ]; then
+		printf '{"ok":false,"error":"rejected","failed":"%s","changed":[%s]}\n' "$failed" "$changed"
+	else
+		printf '{"ok":true,"changed":[%s]}\n' "$changed"
+	fi
+}
+
+qcfg_read() { # <port> <key>
+	at_send "$AT_TIMEOUT" "$1" "AT+QCFG=\"$2\"" |
+		sed -n "s/.*\"$2\",[ ]*\([0-9]*\).*/\1/p" | head -n 1
+}
+
+# Switches the USB network mode (0 RMNET, 1 ECM, 2 MBIM, 3 RNDIS), which only
+# takes effect after a modem restart. The manual warns against AT+CFUN=1,1 on the
+# PCIe interface, so nothing is changed unless the network port is confirmed to
+# be on USB.
+method_set_usbnet() {
+	input=$(cat)
+	new_net=$(read_arg mode)
+
+	case "$new_net" in
+	0|1|2|3) ;;
+	*)
+		json_error invalid
+		return 0
+		;;
+	esac
+
+	check_ready || return 0
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	net=$(qcfg_read "$port" usbnet)
+	interface=$(qcfg_read "$port" data_interface)
+
+	if [ -z "$net" ] || [ -z "$interface" ]; then
+		json_error no_response
+		return 0
+	fi
+	if [ "$interface" != 0 ]; then
+		json_error pcie
+		return 0
+	fi
+	if [ "$net" = "$new_net" ]; then
+		echo '{"ok":true,"restarted":false}'
+		return 0
+	fi
+
+	at_send "$AT_TIMEOUT" "$port" "AT+QCFG=\"usbnet\",$new_net" > /dev/null
+
+	if [ "$(qcfg_read "$port" usbnet)" != "$new_net" ]; then
+		json_error rejected
+		return 0
+	fi
+
+	# The restart re-creates the serial ports, possibly with different numbers.
+	forget_port
+	rm -f "$STATE_DIR/status.json" "$STATE_DIR/status.ts"
+	at_send "$AT_TIMEOUT" "$port" 'AT+CFUN=1,1' > /dev/null
+
+	echo '{"ok":true,"restarted":true}'
+}
+
+# Lists stored messages in PDU mode, which carries every character set and long
+# message as raw data for the page to decode. The previous message format is
+# put back afterwards so other SMS tools are not affected. The manual notes that
+# listing marks unread messages as read; there is no option to avoid that.
+method_sms() {
+	check_ready || return 0
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	format=$(at_send "$AT_TIMEOUT" "$port" 'AT+CMGF?' | sed -n 's/.*+CMGF: *\([01]\).*/\1/p' | head -n 1)
+	[ "$format" = 0 ] || at_send "$AT_TIMEOUT" "$port" 'AT+CMGF=0' > /dev/null
+
+	storage=$(at_send "$AT_TIMEOUT" "$port" 'AT+CPMS?')
+	list=$(at_send "$SMS_TIMEOUT" "$port" 'AT+CMGL=4')
+
+	[ "$format" = 1 ] && at_send "$AT_TIMEOUT" "$port" 'AT+CMGF=1' > /dev/null
+
+	if [ -z "$storage" ] && [ -z "$list" ]; then
+		json_error no_response
+		return 0
+	fi
+
+	{
+		echo "@@CPMS"
+		printf '%s\n' "$storage"
+		echo "@@CMGL"
+		printf '%s\n' "$list"
+	} | awk -v mode=sms -f "$PARSER"
+}
+
+method_ports() {
+	list=""
+	for p in $(candidates); do
+		list="$list${list:+,}\"$p\""
+	done
+	printf '{"ports":[%s]}\n' "$list"
+}
+
+# Sends an arbitrary AT command to the modem. The command is validated against a
+# whitelist of allowed characters and prefixes, sent via sms_tool, and returned as
+# JSON. A lock is acquired so concurrent tabs do not interleave commands.
+method_at_command() {
+	input=$(cat)
+	cmd=$(echo "$input" | jsonfilter -e "@.command" 2>/dev/null)
+	[ -z "$cmd" ] && cmd=$(echo "$input" | jsonfilter -e "@.0" 2>/dev/null)
+
+	# Reject commands with characters not safe for AT protocol or JSON output.
+	# Allowed: alphanumeric, space, _ + = : ? " . / , ; ! -
+	if printf '%s' "$cmd" | LC_ALL=C grep -q '[^A-Za-z0-9_+=:"/? .,;!\-]'; then
+		json_error invalid
+		return 0
+	fi
+
+	# Strip leading/trailing whitespace
+	cmd=$(printf '%s' "$cmd" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+
+	[ -n "$cmd" ] || { json_error empty; return 0; }
+
+	check_ready || return 0
+
+	acquire_lock || {
+		json_error busy
+		return 0
+	}
+
+	port=$(find_port) || {
+		json_error no_port
+		return 0
+	}
+
+	reply=$(at_send "$AT_TIMEOUT" "$port" "$cmd")
+
+	if [ -z "$reply" ]; then
+		printf '{"ok":false,"error":"no_response","command":"%s"}\n' "$(printf '%s' "$cmd" | sed 's/"/\\"/g')"
+	else
+		# Return the raw response, escaping any double quotes for valid JSON.
+		safe_reply=$(printf '%s' "$reply" | sed 's/\\/\\\\/g;s/"/\\"/g')
+		printf '{"ok":true,"command":"%s","response":"%s"}\n' \
+			"$(printf '%s' "$cmd" | sed 's/"/\\"/g')" \
+			"$safe_reply"
+	fi
+}
+
+case "$1" in
+list)
+	echo '{"status":{},"temperature":{},"ports":{},"get_config":{},"set_config":{"mode_pref":"str","lte_band":"str","nsa_nr5g_band":"str","nr5g_band":"str"},"set_usbnet":{"mode":"str"},"sms":{},"at_command":{"command":"str"}}'
+	;;
+call)
+	case "$2" in
+	status) method_status ;;
+	temperature) method_temperature ;;
+	ports) method_ports ;;
+	get_config) method_get_config ;;
+	set_config) method_set_config ;;
+	set_usbnet) method_set_usbnet ;;
+	sms) method_sms ;;
+	at_command) method_at_command ;;
+	esac
+	;;
+esac

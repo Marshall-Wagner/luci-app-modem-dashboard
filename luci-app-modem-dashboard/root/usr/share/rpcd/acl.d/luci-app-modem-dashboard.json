@@ -1,0 +1,17 @@
+{
+	"luci-app-modem-dashboard": {
+		"description": "Grant access to the modem dashboard",
+		"read": {
+			"ubus": {
+				"luci.modem_dashboard": [ "status", "temperature", "ports", "get_config", "at_command" ]
+			},
+			"uci": [ "modem_dashboard" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.modem_dashboard": [ "set_config", "set_usbnet", "sms", "at_command" ]
+			},
+			"uci": [ "modem_dashboard" ]
+		}
+	}
+}

@@ -1,0 +1,794 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "RMNET (QMI, raw IP)"
+msgstr "RMNET (QMI, IP sin procesar)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem appears as a wwan device. The router's modem interface must use the QMI protocol."
+msgstr "El módem aparece como un dispositivo wwan. La interfaz del módem en el router debe usar el protocolo QMI."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "ECM (CDC Ethernet)"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem appears as an Ethernet adapter. The router's modem interface must use DHCP client."
+msgstr "El módem aparece como un adaptador Ethernet. La interfaz del módem en el router debe usar cliente DHCP."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "MBIM"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem appears as a wwan device. The router's modem interface must use the MBIM protocol."
+msgstr "El módem aparece como un dispositivo wwan. La interfaz del módem en el router debe usar el protocolo MBIM."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "MBIM can be less reliable than the other modes on some routers. Use RMNET or ECM unless you know you need it."
+msgstr "En algunos routers, MBIM puede ser menos fiable que los otros modos. Use RMNET o ECM salvo que sepa que lo necesita."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "RNDIS"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Automatic"
+msgstr "Automático"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Uses 5G SA, 5G NSA or 4G LTE, whichever is available. 5G NSA needs this setting because it also uses LTE."
+msgstr "Usa 5G SA, 5G NSA o 4G LTE, según lo que esté disponible. 5G NSA necesita este ajuste porque también usa LTE."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G SA only"
+msgstr "Solo 5G SA"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Never falls back to 4G. Without a 5G SA signal the modem has no service."
+msgstr "Nunca vuelve a 4G. Sin señal 5G SA, el módem se queda sin servicio."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "4G LTE only"
+msgstr "Solo 4G LTE"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Stays on 4G and does not use 5G."
+msgstr "Se mantiene en 4G y no usa 5G."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G SA bands"
+msgstr "Bandas 5G SA"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G SA is turned off on this modem, so these bands cannot be changed."
+msgstr "5G SA está desactivado en este módem, así que estas bandas no se pueden cambiar."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G NSA bands"
+msgstr "Bandas 5G NSA"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "5G NSA is turned off on this modem, so these bands cannot be changed."
+msgstr "5G NSA está desactivado en este módem, así que estas bandas no se pueden cambiar."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "4G LTE bands"
+msgstr "Bandas 4G LTE"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The settings were not valid, so nothing was sent to the modem."
+msgstr "La configuración no era válida, así que no se envió nada al módem."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Another request is using the modem. Try again in a moment."
+msgstr "Otra solicitud está usando el módem. Inténtelo de nuevo en un momento."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem did not respond. This page now shows the settings it last reported."
+msgstr "El módem no respondió. Esta página muestra ahora la última configuración que informó."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "No Quectel modem was found. Check the AT port on the Settings tab."
+msgstr "No se encontró ningún módem Quectel. Revise el puerto AT en la pestaña Ajustes."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "sms-tool is not installed."
+msgstr "sms-tool no está instalado."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem's network connection is on PCIe, so this USB setting does not apply and the modem was not restarted."
+msgstr "La conexión de red del módem usa PCIe, así que este ajuste USB no se aplica y el módem no se reinició."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "This modem did not report its band settings."
+msgstr "Este módem no informó su configuración de bandas."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The plugin backend is not responding. If you have just installed this version, log out and back in."
+msgstr "El backend del complemento no responde. Si acaba de instalar esta versión, cierre sesión y vuelva a entrar."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Network mode"
+msgstr "Modo de red"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Currently set to: %s"
+msgstr "Configurado actualmente: %s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "unknown"
+msgstr "desconocido"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "%d of %d selected"
+msgstr "%d de %d seleccionadas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Select all"
+msgstr "Seleccionar todas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Clear"
+msgstr "Desmarcar todas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Apply changes"
+msgstr "Aplicar cambios"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Restore all bands and Automatic"
+msgstr "Restaurar todas las bandas y modo automático"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "USB network mode"
+msgstr "Modo de red USB"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "This can only be changed when the modem's network connection is on USB."
+msgstr "Solo se puede cambiar cuando la conexión de red del módem usa USB."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switch mode and restart modem"
+msgstr "Cambiar modo y reiniciar el módem"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem is already in that mode, so there is nothing to change."
+msgstr "El módem ya está en ese modo, así que no hay nada que cambiar."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switch and restart"
+msgstr "Cambiar y reiniciar"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switch USB network mode?"
+msgstr "¿Cambiar el modo de red USB?"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "New mode: "
+msgstr "Nuevo modo: "
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem restarts now, and your internet connection drops for about a minute."
+msgstr "El módem se reinicia ahora y su conexión a internet se cortará durante aproximadamente un minuto."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "You will have no internet afterwards until the router's modem interface matches the new mode, including its protocol and device name."
+msgstr "Después no tendrá internet hasta que la interfaz del módem en el router coincida con el nuevo modo, incluidos su protocolo y nombre de dispositivo."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem's serial ports are re-created too. If the router cannot see them after the restart, this page cannot switch the mode back."
+msgstr "También se vuelven a crear los puertos serie del módem. Si el router no los detecta tras el reinicio, esta página no podrá volver a cambiar el modo."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "I understand that I may lose internet until I reconfigure the router."
+msgstr "Entiendo que puedo quedarme sin internet hasta que vuelva a configurar el router."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Switching..."
+msgstr "Cambiando..."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Sending the new mode to the modem."
+msgstr "Enviando el nuevo modo al módem."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem is restarting in the new mode. This usually takes about a minute."
+msgstr "El módem se está reiniciando en el nuevo modo. Normalmente tarda alrededor de un minuto."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem did not accept the new USB network mode, so it was not restarted."
+msgstr "El módem no aceptó el nuevo modo de red USB, así que no se reinició."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Select at least one band in: %s"
+msgstr "Seleccione al menos una banda en: %s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Those are already the modem's settings, so there is nothing to change."
+msgstr "El módem ya tiene esa configuración, así que no hay nada que cambiar."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem may disconnect from the network while it applies this, usually for up to a minute. You can still reach this page over your LAN to change it back."
+msgstr "El módem puede desconectarse de la red mientras aplica el cambio, normalmente hasta un minuto. Podrá seguir accediendo a esta página por su LAN para deshacerlo."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "You are connected on %s, which this turns off. The modem will have to find another band."
+msgstr "Está conectado en %s, que este cambio desactiva. El módem tendrá que buscar otra banda."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Apply these changes?"
+msgstr "¿Aplicar estos cambios?"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem saves these settings permanently, so they stay in place after a restart."
+msgstr "El módem guarda esta configuración de forma permanente, así que se mantiene tras un reinicio."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Apply"
+msgstr "Aplicar"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Applying..."
+msgstr "Aplicando..."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Sending the new settings to the modem."
+msgstr "Enviando la nueva configuración al módem."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Saved. Check the Overview tab to see the modem reconnect."
+msgstr "Guardado. Consulte la pestaña Resumen para ver cómo se reconecta el módem."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "The modem did not apply the new %s. This page now shows its current setting."
+msgstr "El módem no aplicó el cambio en «%s». Esta página muestra ahora su configuración actual."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Settings applied before that one were kept."
+msgstr "Los ajustes aplicados antes se conservaron."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Network Mode and Bands"
+msgstr "Modo de red y bandas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/bands.js
+msgid "Choose which networks and bands the modem may use. Nothing changes until you click Apply changes and confirm."
+msgstr "Elija qué redes y bandas puede usar el módem. No cambia nada hasta que pulse Aplicar cambios y confirme."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The modem did not respond. Try again in a moment."
+msgstr "El módem no respondió. Inténtelo de nuevo en un momento."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Modem Dashboard Settings"
+msgstr "Ajustes del panel del módem"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "AT port"
+msgstr "Puerto AT"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "The serial port used to query the modem. Automatic detection looks for the port that answers as a Quectel modem."
+msgstr "El puerto serie usado para consultar el módem. La detección automática busca el puerto que responde como un módem Quectel."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Detect automatically"
+msgstr "Detectar automáticamente"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Enter \"auto\" or a device path such as /dev/ttyUSB2"
+msgstr "Introduzca \"auto\" o una ruta de dispositivo como /dev/ttyUSB2"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Refresh interval"
+msgstr "Intervalo de actualización"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/settings.js
+msgid "Seconds between signal updates on the Overview page."
+msgstr "Segundos entre actualizaciones de la señal en la página Resumen."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "SIM card"
+msgstr "tarjeta SIM"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "modem memory"
+msgstr "memoria del módem"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The modem could not list messages. Check that a SIM card is inserted."
+msgstr "El módem no pudo listar los mensajes. Compruebe que haya una tarjeta SIM insertada."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Binary message, not shown"
+msgstr "Mensaje binario, no se muestra"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Hidden"
+msgstr "Oculto"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "New"
+msgstr "Nuevo"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d of %d parts received"
+msgstr "%d de %d partes recibidas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Extra copies stored: %d"
+msgstr "Copias adicionales guardadas: %d"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Could not be read"
+msgstr "No se pudo leer"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Sent message or delivery report"
+msgstr "Mensaje enviado o informe de entrega"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Part %d of %d"
+msgstr "Parte %d de %d"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Single message"
+msgstr "Mensaje único"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Extra copy"
+msgstr "Copia adicional"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Hide messages"
+msgstr "Ocultar mensajes"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Show messages"
+msgstr "Mostrar mensajes"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Show joined messages"
+msgstr "Mostrar mensajes unidos"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Show stored entries"
+msgstr "Mostrar entradas guardadas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Storage (%s): %d of %d entries used"
+msgstr "Almacenamiento (%s): %d de %d entradas en uso"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Message storage is full, so new messages cannot arrive until some are deleted. This page cannot delete messages."
+msgstr "El almacenamiento de mensajes está lleno, así que no pueden llegar mensajes nuevos hasta que se borren algunos. Esta página no puede borrar mensajes."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "The modem listed only %d of the %d stored entries."
+msgstr "El módem solo listó %d de las %d entradas guardadas."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Showing %d messages from %d stored entries."
+msgstr "Se muestran %d mensajes de %d entradas guardadas."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d entries are parts of long messages and are shown joined."
+msgstr "%d entradas son partes de mensajes largos y se muestran unidas."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d are extra copies of messages the network delivered more than once, shown only once."
+msgstr "%d son copias adicionales de mensajes que la red entregó más de una vez y se muestran solo una vez."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d are sent messages or delivery reports, which are not shown."
+msgstr "%d son mensajes enviados o informes de entrega, que no se muestran."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "%d could not be read."
+msgstr "%d no se pudieron leer."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Every entry stored on the modem, in storage order. Each part of a long message, and each extra copy the network delivered, is a separate entry."
+msgstr "Todas las entradas guardadas en el módem, en orden de almacenamiento. Cada parte de un mensaje largo y cada copia adicional que entregó la red es una entrada aparte."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "No messages"
+msgstr "No hay mensajes"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Messages"
+msgstr "Mensajes"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Text messages stored on the modem and SIM card, newest first. Message text is hidden until you show it. Loading this page marks new messages as read on the modem."
+msgstr "Mensajes de texto guardados en el módem y la tarjeta SIM, los más recientes primero. El texto está oculto hasta que lo muestre. Al cargar esta página, los mensajes nuevos se marcan como leídos en el módem."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/sms.js
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Excellent"
+msgstr "Excelente"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Good"
+msgstr "Buena"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Fair"
+msgstr "Aceptable"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Poor"
+msgstr "Débil"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Connected"
+msgstr "Conectado"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Registered, idle"
+msgstr "Registrado, inactivo"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Limited service"
+msgstr "Servicio limitado"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Searching for a network"
+msgstr "Buscando una red"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Ready"
+msgstr "Lista"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Not inserted"
+msgstr "No insertada"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "PIN required"
+msgstr "Se requiere PIN"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "PUK required"
+msgstr "Se requiere PUK"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Error"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G SA"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Standalone 5G"
+msgstr "5G independiente"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G NSA"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G with an LTE anchor"
+msgstr "5G con ancla LTE"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "4G LTE"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "3G"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No service"
+msgstr "Sin servicio"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No signal"
+msgstr "Sin señal"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "SIM: %s"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Unknown operator"
+msgstr "Operador desconocido"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Bands"
+msgstr "Bandas"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Serving band"
+msgstr "Banda en uso"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Not available"
+msgstr "No disponible"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G NR"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "LTE anchor"
+msgstr "Ancla LTE"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "LTE"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "SINR"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "dB"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "RSRP"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "dBm"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "RSRQ"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "RSSI"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Band"
+msgstr "Banda"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Duplex"
+msgstr "Dúplex"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Bandwidth"
+msgstr "Ancho de banda"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "MHz"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Channel (ARFCN)"
+msgstr "Canal (ARFCN)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Physical cell ID"
+msgstr "ID de celda física"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Cell ID"
+msgstr "ID de celda"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "gNodeB ID"
+msgstr "ID de gNodeB"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Cell global ID (NCGI)"
+msgstr "ID global de celda (NCGI)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Tracking area"
+msgstr "Área de seguimiento"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "CQI"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "TX power"
+msgstr "Potencia de transmisión"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Cell"
+msgstr "Celda"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Hide"
+msgstr "Ocultar"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Show"
+msgstr "Mostrar"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "5G only (SA, as NSA also needs LTE)"
+msgstr "Solo 5G (SA, ya que NSA también necesita LTE)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Model"
+msgstr "Modelo"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Firmware"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "IMEI"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "SIM"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Network mode setting"
+msgstr "Modo de red configurado"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Network code (PLMN)"
+msgstr "Código de red (PLMN)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Modem"
+msgstr "Módem"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "sms-tool is not installed"
+msgstr "sms-tool no está instalado"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "This plugin talks to the modem through sms-tool. Install it from System > Software, or run \"opkg install sms-tool\" over SSH (\"apk add sms-tool\" on newer releases)."
+msgstr "Este complemento se comunica con el módem mediante sms-tool. Instálelo desde Sistema > Software, o ejecute \"opkg install sms-tool\" por SSH (\"apk add sms-tool\" en versiones recientes)."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No Quectel modem found"
+msgstr "No se encontró ningún módem Quectel"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "No serial port answered as a Quectel modem. Check that the modem is connected and its USB or PCIe serial driver is loaded, or choose the AT port in the Settings tab."
+msgstr "Ningún puerto serie respondió como un módem Quectel. Compruebe que el módem esté conectado y que su controlador serie USB o PCIe esté cargado, o elija el puerto AT en la pestaña Ajustes."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The modem stopped responding"
+msgstr "El módem dejó de responder"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The AT port did not answer. The modem may be restarting. This page keeps trying."
+msgstr "El puerto AT no respondió. Puede que el módem se esté reiniciando. Esta página seguirá intentándolo."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The modem is busy"
+msgstr "El módem está ocupado"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Another request is using the AT port. This page keeps trying."
+msgstr "Otra solicitud está usando el puerto AT. Esta página seguirá intentándolo."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Temperature not available"
+msgstr "Temperatura no disponible"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The modem gave no usable reply to AT+QTEMP."
+msgstr "El módem no dio una respuesta utilizable a AT+QTEMP."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "The plugin backend is not responding"
+msgstr "El backend del complemento no responde"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "If you have just installed this plugin, run \"/etc/init.d/rpcd restart\" on the router and reload this page."
+msgstr "Si acaba de instalar este complemento, ejecute \"/etc/init.d/rpcd restart\" en el router y vuelva a cargar esta página."
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Updated %s"
+msgstr "Actualizado: %s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Hot"
+msgstr "Caliente"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Warm"
+msgstr "Templado"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Normal"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Hottest sensor (%s), checked at %s"
+msgstr "Sensor más caliente (%s), comprobado a las %s"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "All sensors (%d)"
+msgstr "Todos los sensores (%d)"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Modem Dashboard"
+msgstr "Panel del módem"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Modem temperature"
+msgstr "Temperatura del módem"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "Check temperature"
+msgstr "Comprobar temperatura"
+
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Overview"
+msgstr "Resumen"
+
+#: luci-app-modem-dashboard/root/usr/share/luci/menu.d/luci-app-modem-dashboard.json
+msgid "Settings"
+msgstr "Ajustes"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "AT Commands"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Send arbitrary AT commands directly to the modem. Use this for diagnostics or commands not covered by other tabs."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Command"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Response"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Please enter an AT command."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Invalid characters in command. Use only alphanumeric, spaces, and common punctuation."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Sent at %s"
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Sending..."
+msgstr ""
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/at_commands.js
+msgid "Send"
+msgstr ""
+
+#: luci-app-modem-dashboard/root/usr/share/rpcd/acl.d/luci-app-modem-dashboard.json
+msgid "Grant access to the modem dashboard"
+msgstr "Conceder acceso al panel del módem"

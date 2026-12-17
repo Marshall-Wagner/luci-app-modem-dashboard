@@ -1,0 +1,55 @@
+MODEM DASHBOARD - INSTALLATION INSTRUCTIONS
+============================================
+
+Plain-text copy of the installation instructions from README.md.
+Packages are .apk files: X-WRT 26.x / OpenWrt 24.10+ use the "apk" package manager.
+Replace 192.168.1.1 below with your router's LAN address.
+
+
+MODEM DASHBOARD (luci-app-modem-dashboard)
+------------------------------------------
+
+1. Download luci-app-modem-dashboard-1.7.0-r1.apk from the releases page:
+   https://github.com/Marshall-Wagner/luci-app-modem-dashboard/releases/latest
+   (or build it yourself from this repository).
+
+2. Copy it to the router. OpenWrt's SSH server has no SFTP support, so scp
+   needs the legacy-mode flag -O:
+
+       scp -O luci-app-modem-dashboard-1.7.0-r1.apk root@192.168.1.1:/tmp/
+
+3. Install it:
+
+       ssh root@192.168.1.1 "apk add --allow-untrusted /tmp/luci-app-modem-dashboard-*.apk"
+
+4. Log out of LuCI and back in - Modem Dashboard appears under Status.
+
+Note: the dashboard depends on sms-tool (SMS + AT commands). If apk reports
+it missing, copy a matching sms-tool apk to /tmp as well and install both
+files in one command.
+
+
+QMI-GUARD (optional companion package)
+--------------------------------------
+
+qmi-guard keeps the modem from dropping off the USB bus:
+https://github.com/Marshall-Wagner/qmi-guard
+
+1. Download its two apks from that repository's releases page:
+   qmi-guard-*.apk and luci-app-qmi-guard-*.apk
+
+2. Copy both to the router the same way (scp -O to /tmp), then install:
+
+       ssh root@192.168.1.1 "apk add --allow-untrusted /tmp/qmi-guard-*.apk /tmp/luci-app-qmi-guard-*.apk"
+
+3. Run qmi-guard once over SSH to verify it works. Full details, checks, and
+   troubleshooting are in its README:
+   https://github.com/Marshall-Wagner/qmi-guard
+
+
+NOTES
+-----
+
+- Installed packages do not survive a firmware reflash - repeat these steps
+  after flashing.
+- Verified working on X-WRT-docker 26.10_b202611201234 (Stonking).
