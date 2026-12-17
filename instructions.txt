@@ -6,6 +6,22 @@ Packages are .apk files: X-WRT 26.x / OpenWrt 24.10+ use the "apk" package manag
 Replace 192.168.1.1 below with your router's LAN address.
 
 
+BEFORE YOU INSTALL (DIY 5G HARDWARE)
+------------------------------------
+
+On DIY 5G home internet setups the modem can drop off the USB bus until
+qmi-guard is running. If your router has no working internet yet, install its
+two packages first: the terminal qmi-guard and the LuCI app luci-app-qmi-guard
+(steps in the QMI-GUARD section below), then run qmi-guard once over SSH to
+verify.
+
+Next, refresh your router's package lists so its feed knows about sms-tool:
+open the Packages section of LuCI and update/refresh the repository there (or
+run "apk update" over SSH). Install sms-tool from that list. The dashboard
+depends on it for SMS reading and AT commands, and apk will refuse to install
+the dashboard while that dependency is missing. Only then proceed with the
+dashboard itself below.
+
 MODEM DASHBOARD (luci-app-modem-dashboard)
 ------------------------------------------
 
@@ -24,9 +40,10 @@ MODEM DASHBOARD (luci-app-modem-dashboard)
 
 4. Log out of LuCI and back in - Modem Dashboard appears under Status.
 
-Note: the dashboard depends on sms-tool (SMS + AT commands). If apk reports
-it missing, copy a matching sms-tool apk to /tmp as well and install both
-files in one command.
+Note: the dashboard depends on sms-tool (SMS + AT commands), which the step
+above already installs. If you skipped that and apk reports it missing,
+install sms-tool first, or copy a matching sms-tool apk to /tmp as well and
+install both files in one command.
 
 
 QMI-GUARD (optional companion package)

@@ -66,6 +66,13 @@ Send and receive AT commands on the modem directly from the browser. For debuggi
 
 The packages are `.apk` files. X-WRT 26.x / OpenWrt 24.10+ use the `apk` package manager. Replace `192.168.1.1` below with your router's LAN address.
 
+### Before you install (DIY 5G hardware)
+
+
+On DIY 5G home internet setups the modem can drop off the USB bus until [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) is running. If your router has no working internet yet, install its two packages first: the terminal `qmi-guard` and the LuCI app `luci-app-qmi-guard`. Use the copy-and-install steps in the qmi-guard section below, then run `qmi-guard` once over SSH to verify.
+
+Next, refresh your router's package lists so its feed knows about `sms-tool`: open the Packages section of LuCI and update/refresh the repository there (or run `apk update` over SSH). Install `sms-tool` from that list. This dashboard depends on it for SMS reading and AT commands, and `apk` will refuse to install the dashboard while that dependency is missing. Only then proceed with the dashboard itself below.
+
 ### Modem Dashboard
 
 1. Download [`luci-app-modem-dashboard-1.7.0-r1.apk`](https://github.com/Marshall-Wagner/luci-app-modem-dashboard/releases/latest) from the releases page (or build it yourself from this repository).
@@ -83,7 +90,7 @@ The packages are `.apk` files. X-WRT 26.x / OpenWrt 24.10+ use the `apk` package
 
 4. Log out of LuCI and back in. **Modem Dashboard** appears under **Status**.
 
-The dashboard depends on `sms-tool` (SMS + AT commands). If `apk` reports it missing, copy a matching `sms-tool` apk to `/tmp` as well and install both files in one command.
+The dashboard depends on `sms-tool` (SMS + AT commands), which the step above already installs. If you skipped that and `apk` reports it missing, install `sms-tool` first, or copy a matching `sms-tool` apk to `/tmp` as well and install both files in one command.
 
 ### qmi-guard (optional companion package)
 
