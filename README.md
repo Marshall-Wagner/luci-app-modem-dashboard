@@ -41,9 +41,15 @@ Configure polling interval (default: 5 seconds), select the AT command port, and
 
 ### AT Commands
 
-Send and receive AT commands on the modem directly from the browser. For debugging, advanced configuration, or running commands not yet exposed in the dashboard UI.
+Send and receive AT commands to the modem right from your browser. Handy for debugging, advanced setup, or running commands that don't have a spot in the dashboard yet.
 
 ![AT Commands](redacted-screenshots/at-commands.png)
+
+### Modem Temperature
+
+The modem's temperature, checked with AT+QTEMP when you ask for it and shown on the Overview tab.
+
+![Modem Temperature](redacted-screenshots/modem-temperature-crop.png)
 
 ## Features
 
@@ -60,7 +66,7 @@ Send and receive AT commands on the modem directly from the browser. For debuggi
 | SMS Messages | Read stored messages with PDU decoding for all character sets |
 | Auto Port Detection | Automatically finds the correct AT command port on Quectel modems |
 | Real-time Updates | Status page refreshes every 5 seconds (configurable) |
-| AT Command Console | Send custom AT commands from the browser; character-whitelisted input, executed locally via rpcd |
+| AT Command Console | Send your own AT commands from the browser; only letters, numbers, and common punctuation are allowed, and they run on the router itself via rpcd |
 
 ## Installation
 
@@ -70,6 +76,8 @@ The packages are `.apk` files. X-WRT 26.x / OpenWrt 24.10+ use the `apk` package
 
 
 On DIY 5G home internet setups the modem can drop off the USB bus until [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) is running. If your router has no working internet yet, install its two packages first: the terminal `qmi-guard` and the LuCI app `luci-app-qmi-guard`. Use the copy-and-install steps in the qmi-guard section below, then run `qmi-guard` once over SSH to verify.
+
+> **No internet at first?** If you don't have internet after setting QMI mode or raw_ip mode, try making the QMI interface (or configuring it for raw_ip), then check the system logs for an error about the driver not creating the required files for the modem to work in raw_ip mode. To get that initial connection working, install `qmi-guard` (the backend terminal version) and `luci-app-qmi-guard` (the web UI version that connects to the backend terminal version) first. Once internet works, install `sms-tool` to fix the dependency issue so the `luci-app-modem-dashboard` OpenWrt package installs without issues.
 
 Next, refresh your router's package lists so its feed knows about `sms-tool`: open the Packages section of LuCI and update/refresh the repository there (or run `apk update` over SSH). Install `sms-tool` from that list. This dashboard depends on it for SMS reading and AT commands, and `apk` will refuse to install the dashboard while that dependency is missing. Only then proceed with the dashboard itself below.
 
@@ -96,13 +104,13 @@ The dashboard depends on `sms-tool` (SMS + AT commands), which the step above al
 
 [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) keeps the modem from dropping off the USB bus. Install its two apks (`qmi-guard-*.apk`, `luci-app-qmi-guard-*.apk`) the same way: copy them to `/tmp` with `scp -O`, then install with `apk add --allow-untrusted`. Run `qmi-guard` once over SSH to verify. Full details, checks, and troubleshooting are in its [README](https://github.com/Marshall-Wagner/qmi-guard).
 
-> **Note:** installed packages do not survive a firmware reflash, so repeat these steps after flashing. A plain-text copy of these instructions is also kept in [`instructions.txt`](instructions.txt) for easy copying.
+> **Note:** installed packages do not survive a firmware reflash, so repeat these steps after flashing.
 
 ## Privacy & Security
 
 - IMEI is masked by default, shown in full only after you press Show, so it stays out of screenshots. The reveal is per browser session and nothing is stored. The plugin only reads the IMEI and has no way to change it.
 - Phone numbers are partially masked until you expand a message, keeping login codes and numbers out of screenshots.
-- Custom AT commands can be sent from the AT Commands tab. Input is restricted to alphanumeric characters and common punctuation, every request is served locally by rpcd on your router, and no command content or modem data ever leaves the device.
+- You can send your own AT commands from the AT Commands tab. Only letters, numbers, and common punctuation get through, every request is handled by rpcd on your own router, and none of the commands or modem data ever leave the device.
 
 ## How It Works
 
@@ -120,17 +128,19 @@ The dashboard depends on `sms-tool` (SMS + AT commands), which the step above al
 | Temperature | AT+QTEMP |
 | Model, firmware, SIM status | ATI, AT+CPIN? |
 | IMEI | AT+CGSN |
-| Messages | AT+CMGL=4 in PDU mode, decoded in the browser; storage use from AT+CPMS? |
+| Messages | AT+CMGL=4 in PDU mode, then decoded in your browser; how full the message store is comes from AT+CPMS? |
 
 ### Writing Data (Controlled)
 
 | Feature | AT Command(s) | Notes |
 |---------|---------------|-------|
-| Network mode & bands | AT+QNWPREFCFG="mode_pref", "lte_band", etc. | Applied immediately, saved permanently by modem |
-| USB network mode | AT+QCFG="usbnet",<mode> | Modem restarts to apply; router interface must be reconfigured |
-| Custom AT commands | Any command typed in the AT Commands tab | Character-whitelisted input; executed locally via rpcd on the router |
+| Network mode & bands | AT+QNWPREFCFG="mode_pref", "lte_band", etc. | Applied right away, and the modem saves them permanently |
+| USB network mode | AT+QCFG="usbnet",<mode> | The modem restarts to apply it; you have to reconfigure the router interface afterward |
+| Custom AT commands | Any command typed in the AT Commands tab | Only letters, numbers, and common punctuation are allowed; runs locally via rpcd on the router |
 
-Note: AT+QTEMP and AT+QCAINFO are not in Quectel's official AT command manual. Their parsers are deliberately tolerant. If the modem rejects either command, the page continues without that information.
+These write commands are what change the 5G SA, 5G NSA, or 4G LTE bands configured for your internet modem. When you click on the check boxes to change the bands in the dashboard, it uses these commands to tell the 5G or 4G LTE modem which bands to search for.
+
+Note: AT+QTEMP and AT+QCAINFO are not in Quectel's official AT command manual, so the parsers for them are written to be forgiving. If the modem rejects either command, the page just continues without that information.
 
 ## Acknowledgments
 
