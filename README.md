@@ -114,7 +114,9 @@ The dashboard depends on `sms-tool` (SMS + AT commands), which the step above al
 
 ## How It Works
 
-### Reading Data (Read-Only)
+### Reading Information From the Modem for the Overview Tab
+
+Everything on the Overview tab starts as an AT command. Every few seconds (5 by default, adjustable in Settings), the dashboard asks the modem a handful of questions over the serial port and turns the answers into what you see on the page. The big one is AT+QENG="servingcell": it tells the modem "describe the cell tower you're connected to right now," and the reply contains the connection type (5G SA, 5G NSA, or 4G LTE), signal strength numbers like SINR/RSRP/RSRQ that get drawn as the signal bars, operator name, and cell details. The other commands fill in the rest: AT+QSPN and AT+COPS? for who you're on, AT+QNWPREFCFG to show which bands are enabled and which ones can be offered as check boxes, ATI/AT+CPIN?/AT+CGSN for modem model, firmware, SIM status, and IMEI. The dashboard reads all of this but never changes anything with these commands. It just reports what the modem tells it, so nothing on the Overview tab can alter your connection.
 
 | Feature | AT Command(s) |
 |---------|---------------|
@@ -130,15 +132,15 @@ The dashboard depends on `sms-tool` (SMS + AT commands), which the step above al
 | IMEI | AT+CGSN |
 | Messages | AT+CMGL=4 in PDU mode, then decoded in your browser; how full the message store is comes from AT+CPMS? |
 
-### Writing Data (Controlled)
+### Writing to the Modem: Band Selection Check Boxes and USB Network Mode Switching
+
+These commands are what change the 5G SA, 5G NSA, or 4G LTE bands configured for your internet modem. When you click on the check boxes to change the bands in the dashboard, it uses these commands to tell the 5G or 4G LTE modem which bands to search for. Switching USB network mode works the same way: pick a new mode and the dashboard sends the command that makes the modem switch over.
 
 | Feature | AT Command(s) | Notes |
 |---------|---------------|-------|
 | Network mode & bands | AT+QNWPREFCFG="mode_pref", "lte_band", etc. | Applied right away, and the modem saves them permanently |
 | USB network mode | AT+QCFG="usbnet",<mode> | The modem restarts to apply it; you have to reconfigure the router interface afterward |
 | Custom AT commands | Any command typed in the AT Commands tab | Only letters, numbers, and common punctuation are allowed; runs locally via rpcd on the router |
-
-These write commands are what change the 5G SA, 5G NSA, or 4G LTE bands configured for your internet modem. When you click on the check boxes to change the bands in the dashboard, it uses these commands to tell the 5G or 4G LTE modem which bands to search for.
 
 Note: AT+QTEMP and AT+QCAINFO are not in Quectel's official AT command manual, so the parsers for them are written to be forgiving. If the modem rejects either command, the page just continues without that information.
 
