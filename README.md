@@ -70,21 +70,21 @@ The modem's temperature, checked with AT+QTEMP when you ask for it and shown on 
 
 ## Installation
 
-The packages are `.apk` files. X-WRT 26.x / OpenWrt 24.10+ use the `apk` package manager. Replace `192.168.1.1` below with your router's LAN address.
+The packages are .apk files. X-WRT 26.x / OpenWrt 24.10+ use the apk package manager. Replace 192.168.1.1 below with your router's LAN address.
 
 ### Before you install (DIY 5G hardware)
 
 
-On DIY 5G home internet setups the modem can drop off the USB bus until [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) is running. If your router has no working internet yet, install its two packages first: the terminal `qmi-guard` and the LuCI app `luci-app-qmi-guard`. Use the copy-and-install steps in the qmi-guard section below, then run `qmi-guard` once over SSH to verify.
+On DIY 5G home internet setups the modem can drop off the USB bus until [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) is running. If your router has no working internet yet, install its two packages first: the terminal qmi-guard and the LuCI app luci-app-qmi-guard. Use the copy-and-install steps in the qmi-guard section below, then run qmi-guard once over SSH to verify.
 
-> **No internet at first?** If you don't have internet after setting QMI mode or raw_ip mode, try making the QMI interface (or configuring it for raw_ip), then check the system logs for an error about the driver not creating the required files for the modem to work in raw_ip mode. To get that initial connection working, install `qmi-guard` (the backend terminal version) and `luci-app-qmi-guard` (the web UI version that connects to the backend terminal version) first. Once internet works, install `sms-tool` to fix the dependency issue so the `luci-app-modem-dashboard` OpenWrt package installs without issues.
+> **No internet at first?** If you don't have internet after setting QMI mode or raw_ip mode, try making the QMI interface (or configuring it for raw_ip), then check the system logs for an error about the driver not creating the required files for the modem to work in raw_ip mode. To get that initial connection working, install qmi-guard (the backend terminal version) and luci-app-qmi-guard (the web UI version that connects to the backend terminal version) first. Once internet works, install sms-tool to fix the dependency issue so the luci-app-modem-dashboard OpenWrt package installs without issues.
 
-Next, refresh your router's package lists so its feed knows about `sms-tool`: open the Packages section of LuCI and update/refresh the repository there (or run `apk update` over SSH). Install `sms-tool` from that list. This dashboard depends on it for SMS reading and AT commands, and `apk` will refuse to install the dashboard while that dependency is missing. Only then proceed with the dashboard itself below.
+Next, refresh your router's package lists so its feed knows about sms-tool: open the Packages section of LuCI and update/refresh the repository there (or run apk update over SSH). Install sms-tool from that list. This dashboard depends on it for SMS reading and AT commands, and apk will refuse to install the dashboard while that dependency is missing. Only then proceed with the dashboard itself below.
 
 ### Modem Dashboard
 
-1. Download [`luci-app-modem-dashboard-1.7.0-r1.apk`](https://github.com/Marshall-Wagner/luci-app-modem-dashboard/releases/latest) from the releases page (or build it yourself from this repository).
-2. Copy it to the router. OpenWrt's SSH server has no SFTP support, so `scp` needs the legacy-mode flag `-O`:
+1. Download [luci-app-modem-dashboard-1.7.0-r1.apk](https://github.com/Marshall-Wagner/luci-app-modem-dashboard/releases/latest) from the releases page (or build it yourself from this repository).
+2. Copy it to the router. OpenWrt's SSH server has no SFTP support, so scp needs the legacy-mode flag -O:
 
    ```sh
    scp -O luci-app-modem-dashboard-1.7.0-r1.apk root@192.168.1.1:/tmp/
@@ -98,11 +98,11 @@ Next, refresh your router's package lists so its feed knows about `sms-tool`: op
 
 4. Log out of LuCI and back in. **Modem Dashboard** appears under **Status**.
 
-The dashboard depends on `sms-tool` (SMS + AT commands), which the step above already installs. If you skipped that and `apk` reports it missing, install `sms-tool` first, or copy a matching `sms-tool` apk to `/tmp` as well and install both files in one command.
+The dashboard depends on sms-tool (SMS + AT commands), which the step above already installs. If you skipped that and apk reports it missing, install sms-tool first, or copy a matching sms-tool apk to /tmp as well and install both files in one command.
 
 ### qmi-guard (optional companion package)
 
-[qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) keeps the modem from dropping off the USB bus. Install its two apks (`qmi-guard-*.apk`, `luci-app-qmi-guard-*.apk`) the same way: copy them to `/tmp` with `scp -O`, then install with `apk add --allow-untrusted`. Run `qmi-guard` once over SSH to verify. Full details, checks, and troubleshooting are in its [README](https://github.com/Marshall-Wagner/qmi-guard).
+[qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) keeps the modem from dropping off the USB bus. Install its two apks (qmi-guard-*.apk, luci-app-qmi-guard-*.apk) the same way: copy them to /tmp with scp -O, then install with apk add --allow-untrusted. Run qmi-guard once over SSH to verify. Full details, checks, and troubleshooting are in its [README](https://github.com/Marshall-Wagner/qmi-guard).
 
 > **Note:** installed packages do not survive a firmware reflash, so repeat these steps after flashing.
 
