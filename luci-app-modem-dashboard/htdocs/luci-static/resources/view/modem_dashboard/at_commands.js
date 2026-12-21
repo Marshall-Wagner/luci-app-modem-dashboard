@@ -33,7 +33,7 @@ var ERROR_TEXT = {
 	no_response: _('The modem did not respond. Try again in a moment.'),
 	busy: _('Another request is using the modem. Try again in a moment.'),
 	empty: _('Please enter an AT command.'),
-	invalid: _('Invalid characters in command. Use only alphanumeric, spaces, and common punctuation.')
+	invalid: _('Could not read the command. Try again.')
 };
 
 function el(tag, cls, content) {

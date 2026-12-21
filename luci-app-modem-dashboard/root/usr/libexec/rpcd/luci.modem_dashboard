@@ -3,9 +3,8 @@
 #
 # set_config, set_usbnet and at_command are the methods that change modem
 # settings. set_config and set_usbnet accept a fixed set of modes and validated
-# band lists; at_command sends whatever the user typed once it passes a
-# character whitelist check and is not a persistent-write command (only read
-# queries plus AT+CMGF=/AT+CMGL= are allowed through). sms only lists messages, although the modem marks
+# band lists; at_command sends whatever the user typed, as root, with only
+# whitespace trimmed. sms only lists messages, although the modem marks
 # unread ones as read when they are listed. Everything else only reads:
 # AT+COPS=, AT+CPMS= and AT+QNWCFG="up/down" are avoided on purpose because
 # the manual notes that they are saved permanently.
@@ -25,6 +24,12 @@ LOCK_WAIT=12
 
 json_error() {
 	printf '{"ok":false,"error":"%s"}\n' "$1"
+}
+
+# Escape a string for embedding in JSON: flatten CR/LF so multi-line modem
+# replies stay valid, then escape backslash and double quote.
+json_escape() {
+	printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g;s/"/\\"/g'
 }
 
 at_send() { # <timeout> <port> <command>
@@ -117,7 +122,9 @@ acquire_lock() {
 		# writing it, or was killed before it could. Reclaim once we have
 		# waited longer than a normal hold can take.
 		if [ -z "$holder" ] && [ "$waited" -ge "$LOCK_WAIT" ]; then
-			release_lock
+			# Only remove it if it is still the pid-less lock we saw; a
+			# waiter may have won mkdir in between.
+			[ -e "$STATE_DIR/lock/pid" ] || rm -rf "$STATE_DIR/lock"
 			continue
 		fi
 		waited=$((waited + 1))
@@ -454,10 +461,6 @@ method_sms() {
 	format=$(at_send "$AT_TIMEOUT" "$port" 'AT+CMGF?' | sed -n 's/.*+CMGF: *\([01]\).*/\1/p' | head -n 1)
 	[ "$format" = 0 ] || at_send "$AT_TIMEOUT" "$port" 'AT+CMGF=0' > /dev/null
 
-	# Mark that the modem is temporarily in PDU mode so method_at_command can
-	# refuse CMGF commands until it has been restored.
-	touch "$STATE_DIR/sms_in_progress" 2>/dev/null
-
 	storage=$(at_send "$AT_TIMEOUT" "$port" 'AT+CPMS?')
 	list=$(at_send "$SMS_TIMEOUT" "$port" 'AT+CMGL=4')
 
@@ -465,8 +468,6 @@ method_sms() {
 	# format means CMGF? got no reply, but we still forced CMGF=0 above, so
 	# it must be restored too or other tools are left with a PDU-mode modem.
 	[ "$format" != 0 ] && at_send "$AT_TIMEOUT" "$port" 'AT+CMGF=1' > /dev/null
-
-	rm -f "$STATE_DIR/sms_in_progress" 2>/dev/null
 
 	if [ -z "$storage" ] && [ -z "$list" ]; then
 		json_error no_response
@@ -487,10 +488,6 @@ method_ports() {
 		list="$list${list:+,}\"$p\""
 	done
 	printf '{"ports":[%s]}\n' "$list"
-}
-
-json_escape() {
-	printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g;s/"/\\"/g'
 }
 
 # Sends an arbitrary AT command to the modem. The command is sent as typed (only
