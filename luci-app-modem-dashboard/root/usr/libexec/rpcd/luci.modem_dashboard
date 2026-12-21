@@ -3,8 +3,8 @@
 #
 # set_config, set_usbnet and at_command are the methods that change modem
 # settings. set_config and set_usbnet accept a fixed set of modes and validated
-# band lists; at_command sends whatever the user typed once it passes a
-# character whitelist check. sms only lists messages, although the modem marks
+# band lists; at_command sends whatever the user typed, as root, with only
+# whitespace trimmed. sms only lists messages, although the modem marks
 # unread ones as read when they are listed. Everything else only reads:
 # AT+COPS=, AT+CPMS= and AT+QNWCFG="up/down" are avoided on purpose because
 # the manual notes that they are saved permanently.
@@ -14,6 +14,9 @@ STATE_DIR=${MODEM_DASHBOARD_STATE_DIR:-/tmp/modem_dashboard}
 PARSER=${MODEM_DASHBOARD_PARSER:-/usr/libexec/modem-dashboard/parse.awk}
 
 AT_TIMEOUT=4
+# The status sweep sends about ten commands in a row; on an unresponsive modem
+# that would otherwise take longer than the rpcd/ubus call timeout allows.
+STATUS_TIMEOUT=2
 SMS_TIMEOUT=8
 PROBE_TIMEOUT=2
 STATUS_TTL=2
@@ -21,6 +24,12 @@ LOCK_WAIT=12
 
 json_error() {
 	printf '{"ok":false,"error":"%s"}\n' "$1"
+}
+
+# Escape a string for embedding in JSON: flatten CR/LF so multi-line modem
+# replies stay valid, then escape backslash and double quote.
+json_escape() {
+	printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g;s/"/\\"/g'
 }
 
 at_send() { # <timeout> <port> <command>
@@ -109,6 +118,15 @@ acquire_lock() {
 			release_lock
 			continue
 		fi
+		# A lock with no pid file means the holder died between mkdir and
+		# writing it, or was killed before it could. Reclaim once we have
+		# waited longer than a normal hold can take.
+		if [ -z "$holder" ] && [ "$waited" -ge "$LOCK_WAIT" ]; then
+			# Only remove it if it is still the pid-less lock we saw; a
+			# waiter may have won mkdir in between.
+			[ -e "$STATE_DIR/lock/pid" ] || rm -rf "$STATE_DIR/lock"
+			continue
+		fi
 		waited=$((waited + 1))
 		[ "$waited" -ge "$LOCK_WAIT" ] && return 1
 		sleep 1
@@ -122,7 +140,10 @@ acquire_lock() {
 status_is_fresh() {
 	[ -s "$STATE_DIR/status.json" ] && [ -s "$STATE_DIR/status.ts" ] || return 1
 	read -r stamp < "$STATE_DIR/status.ts"
-	[ $(($(date +%s) - stamp)) -lt "$STATUS_TTL" ]
+	case "$stamp" in
+	''|*[!0-9]*) return 1 ;;
+	esac
+	[ $(( $(date +%s) - stamp )) -lt "$STATUS_TTL" ]
 }
 
 check_ready() {
@@ -157,7 +178,7 @@ method_status() {
 		return 0
 	}
 
-	qeng=$(at_send "$AT_TIMEOUT" "$port" 'AT+QENG="servingcell"')
+	qeng=$(at_send "$STATUS_TIMEOUT" "$port" 'AT+QENG="servingcell"')
 	if [ -z "$qeng" ]; then
 		forget_port
 		json_error no_response
@@ -165,8 +186,8 @@ method_status() {
 	fi
 
 	# Both are fixed for the life of the modem, so they are read once per port.
-	[ -s "$STATE_DIR/ati" ] || at_send "$AT_TIMEOUT" "$port" ATI > "$STATE_DIR/ati"
-	[ -s "$STATE_DIR/cgsn" ] || at_send "$AT_TIMEOUT" "$port" AT+CGSN > "$STATE_DIR/cgsn"
+	[ -s "$STATE_DIR/ati" ] || at_send "$STATUS_TIMEOUT" "$port" ATI > "$STATE_DIR/ati"
+	[ -s "$STATE_DIR/cgsn" ] || at_send "$STATUS_TIMEOUT" "$port" AT+CGSN > "$STATE_DIR/cgsn"
 
 	{
 		echo "@@ATI"
@@ -176,23 +197,23 @@ method_status() {
 		echo "@@QENG"
 		printf '%s\n' "$qeng"
 		echo "@@CPIN"
-		at_send "$AT_TIMEOUT" "$port" 'AT+CPIN?'
+		at_send "$STATUS_TIMEOUT" "$port" 'AT+CPIN?'
 		echo "@@QNWINFO"
-		at_send "$AT_TIMEOUT" "$port" AT+QNWINFO
+		at_send "$STATUS_TIMEOUT" "$port" AT+QNWINFO
 		echo "@@QCAINFO"
-		at_send "$AT_TIMEOUT" "$port" AT+QCAINFO
+		at_send "$STATUS_TIMEOUT" "$port" AT+QCAINFO
 		echo "@@QSPN"
-		at_send "$AT_TIMEOUT" "$port" AT+QSPN
+		at_send "$STATUS_TIMEOUT" "$port" AT+QSPN
 		echo "@@COPS"
-		at_send "$AT_TIMEOUT" "$port" 'AT+COPS?'
+		at_send "$STATUS_TIMEOUT" "$port" 'AT+COPS?'
 		echo "@@CSQ"
-		at_send "$AT_TIMEOUT" "$port" AT+CSQ
+		at_send "$STATUS_TIMEOUT" "$port" AT+CSQ
 		echo "@@QNWPREFCFG"
-		at_send "$AT_TIMEOUT" "$port" 'AT+QNWPREFCFG="mode_pref"'
+		at_send "$STATUS_TIMEOUT" "$port" 'AT+QNWPREFCFG="mode_pref"'
 		case "$qeng" in
 		*NR5G-SA*)
 			echo "@@QNWCFG"
-			at_send "$AT_TIMEOUT" "$port" 'AT+QNWCFG="nr5g_cell_id"'
+			at_send "$STATUS_TIMEOUT" "$port" 'AT+QNWCFG="nr5g_cell_id"'
 			;;
 		esac
 	} | awk -v port="$port" -f "$PARSER" > "$STATE_DIR/status.json"
@@ -443,7 +464,10 @@ method_sms() {
 	storage=$(at_send "$AT_TIMEOUT" "$port" 'AT+CPMS?')
 	list=$(at_send "$SMS_TIMEOUT" "$port" 'AT+CMGL=4')
 
-	[ "$format" = 1 ] && at_send "$AT_TIMEOUT" "$port" 'AT+CMGF=1' > /dev/null
+	# Restore text mode unless the modem was already in PDU mode. An empty
+	# format means CMGF? got no reply, but we still forced CMGF=0 above, so
+	# it must be restored too or other tools are left with a PDU-mode modem.
+	[ "$format" != 0 ] && at_send "$AT_TIMEOUT" "$port" 'AT+CMGF=1' > /dev/null
 
 	if [ -z "$storage" ] && [ -z "$list" ]; then
 		json_error no_response
@@ -466,22 +490,18 @@ method_ports() {
 	printf '{"ports":[%s]}\n' "$list"
 }
 
-# Sends an arbitrary AT command to the modem. The command is validated against a
-# whitelist of allowed characters and prefixes, sent via sms_tool, and returned as
-# JSON. A lock is acquired so concurrent tabs do not interleave commands.
+# Sends an arbitrary AT command to the modem. The command is sent as typed (only
+# whitespace and newlines are trimmed) via sms_tool, and returned as JSON. A lock
+# is acquired so concurrent tabs do not interleave commands. Note that this runs
+# as root: any user who can reach this page can send persistent-write commands.
 method_at_command() {
 	input=$(cat)
 	cmd=$(echo "$input" | jsonfilter -e "@.command" 2>/dev/null)
 	[ -z "$cmd" ] && cmd=$(echo "$input" | jsonfilter -e "@.0" 2>/dev/null)
 
-	# Reject commands with characters not safe for AT protocol or JSON output.
-	# Allowed: alphanumeric, space, _ + = : ? " . / , ; ! -
-	if printf '%s' "$cmd" | LC_ALL=C grep -q '[^A-Za-z0-9_+=:"/? .,;!\-]'; then
-		json_error invalid
-		return 0
-	fi
-
-	# Strip leading/trailing whitespace
+	# Strip leading/trailing whitespace and any embedded newlines so the JSON
+	# echo below stays valid. No other filtering: whatever is typed is sent.
+	cmd=$(printf '%s' "$cmd" | tr -d '\r\n')
 	cmd=$(printf '%s' "$cmd" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
 
 	[ -n "$cmd" ] || { json_error empty; return 0; }
@@ -501,13 +521,11 @@ method_at_command() {
 	reply=$(at_send "$AT_TIMEOUT" "$port" "$cmd")
 
 	if [ -z "$reply" ]; then
-		printf '{"ok":false,"error":"no_response","command":"%s"}\n' "$(printf '%s' "$cmd" | sed 's/"/\\"/g')"
+		printf '{"ok":false,"error":"no_response","command":"%s"}\n' "$(json_escape "$cmd")"
 	else
-		# Return the raw response, escaping any double quotes for valid JSON.
-		safe_reply=$(printf '%s' "$reply" | sed 's/\\/\\\\/g;s/"/\\"/g')
 		printf '{"ok":true,"command":"%s","response":"%s"}\n' \
-			"$(printf '%s' "$cmd" | sed 's/"/\\"/g')" \
-			"$safe_reply"
+			"$(json_escape "$cmd")" \
+			"$(json_escape "$reply")"
 	fi
 }
 
