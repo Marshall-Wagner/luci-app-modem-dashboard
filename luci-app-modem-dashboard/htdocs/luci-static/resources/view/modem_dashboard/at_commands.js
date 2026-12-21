@@ -61,7 +61,7 @@ return view.extend({
 				el('pre', null, cmdDisplay),
 				el('pre', null, responseText)
 			]),
-			result.sent ? el('div', 'ms-at-sent', _('Sent at %s').format(new Date().toLocaleTimeString())) : ''
+			el('div', 'ms-at-sent', _('Sent at %s').format(new Date().toLocaleTimeString()))
 		]);
 	},
 
@@ -83,10 +83,10 @@ return view.extend({
 		var actionsDiv = ta.nextElementSibling;
 		if (actionsDiv && actionsDiv.classList.contains('ms-at-actions')) {
 			var btns = actionsDiv.querySelectorAll('button');
-			if (btns[0]) {
-				btns[0].disabled = true;
+			for (var i = 0; i < btns.length; i++)
+				btns[i].disabled = true;
+			if (btns[0])
 				btns[0].textContent = _('Sending...');
-			}
 		}
 
 		L.resolveDefault(callAtCommand(cmd), { ok: false, error: 'rpc' }).then(function(result) {
@@ -94,10 +94,10 @@ return view.extend({
 			ta.disabled = false;
 			if (actionsDiv && actionsDiv.classList.contains('ms-at-actions')) {
 				var btns = actionsDiv.querySelectorAll('button');
-				if (btns[0]) {
-					btns[0].disabled = false;
+				for (var i = 0; i < btns.length; i++)
+					btns[i].disabled = false;
+				if (btns[0])
 					btns[0].textContent = _('Send');
-				}
 			}
 		}.bind(this));
 	},
