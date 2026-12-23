@@ -282,32 +282,32 @@ function cellDetailsTable(status) {
 }
 
 // Kept outside the view so a reveal survives the 5-second refresh. It is not
-// stored anywhere, so the IMEI is masked again whenever the page is reloaded.
-var imeiRevealed = false;
+// stored anywhere, so identifiers are masked again whenever the page reloads.
+var revealed = {};
 
-// Read-only. The plugin cannot change the IMEI, and masking it by default keeps
-// it out of screenshots.
-function imeiCell(imei) {
-	if (!imei)
+// Read-only. The plugin cannot change these identifiers, and masking them by
+// default keeps them out of screenshots. Used for IMEI, IMSI and ICCID.
+function identifierCell(value) {
+	if (!value)
 		return null;
 
-	var masked = imei.replace(/.(?=.{4})/g, '•');
-	var value = E('span', {});
+	var masked = value.replace(/.(?=.{4})/g, '•');
+	var span = E('span', {});
 	var button = E('button', { 'class': 'cbi-button', 'type': 'button' });
 
 	function paint() {
-		value.textContent = imeiRevealed ? imei : masked;
-		button.textContent = imeiRevealed ? _('Hide') : _('Show');
+		span.textContent = revealed[value] ? value : masked;
+		button.textContent = revealed[value] ? _('Hide') : _('Show');
 	}
 
 	button.addEventListener('click', function() {
-		imeiRevealed = !imeiRevealed;
+		revealed[value] = !revealed[value];
 		paint();
 	});
 
 	paint();
 
-	return [ E('span', { 'class': 'ms-imei' }, [ value, button ]) ];
+	return [ E('span', { 'class': 'ms-imei' }, [ span, button ]) ];
 }
 
 function networkModeText(pref) {
@@ -333,7 +333,9 @@ function modemTable(status) {
 	return table([
 		[ _('Model'), [ modem.vendor, modem.model ].filter(function(s) { return s; }).join(' ') || null ],
 		[ _('Firmware'), modem.firmware ],
-		[ _('IMEI'), imeiCell(modem.imei) ],
+		[ _('IMEI'), identifierCell(modem.imei) ],
+		[ _('IMSI'), identifierCell(modem.imsi) ],
+		[ _('ICCID'), identifierCell(modem.iccid) ],
 		[ _('AT port'), modem.port ],
 		[ _('SIM'), SIM_LABELS[status.sim] || status.sim ],
 		[ _('Network mode setting'), networkModeText(status.mode_pref) ],

@@ -645,6 +645,14 @@ msgid "IMEI"
 msgstr ""
 
 #: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "IMSI"
+msgstr "IMSI"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
+msgid "ICCID"
+msgstr "ICCID"
+
+#: luci-app-modem-dashboard/htdocs/luci-static/resources/view/modem_dashboard/status.js
 msgid "SIM"
 msgstr ""
 

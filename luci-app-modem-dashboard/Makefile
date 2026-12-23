@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-modem-dashboard
 PKG_VERSION:=1.7.0
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 # po2lmo, which compiles the translations, comes from luci-base's host build.
 PKG_BUILD_DEPENDS:=luci-base/host

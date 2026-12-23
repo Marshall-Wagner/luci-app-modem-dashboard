@@ -318,6 +318,27 @@ function parse_cgsn(s,    v) {
 		imei = s
 }
 
+# AT+CIMI returns the IMSI as a bare digit string, with or without a +CIMI:
+# prefix. Standard IMSI is 15 digits; accept 14-19 to match parse_cgsn's
+# tolerance for vendor padding.
+function parse_cimi(s) {
+	gsub(/[\r\n\t ]/, "", s)
+	sub(/^\+?CIMI:[ ]*/, "", s)
+	gsub(/[^0-9]/, "", s)
+	if (length(s) >= 14 && length(s) <= 19 && s ~ /^[0-9]+$/)
+		imsi = s
+}
+
+# AT+QCCID returns +QCCID: <hex>, the ICCID of the inserted SIM. Some modems
+# answer with a bare hex string instead, so strip any prefix and keep only
+# hex digits (ICCID is 19-20 chars).
+function parse_qccid(s) {
+	sub(/^\+?QCCID:[ ]*/, "", s)
+	gsub(/[^0-9A-Fa-f]/, "", s)
+	if (length(s) >= 18 && length(s) <= 22)
+		iccid = toupper(s)
+}
+
 function parse_ati(s) {
 	if (s ~ /^AT/ || s ~ /ERROR/)
 		return
@@ -494,7 +515,7 @@ function emit_status(    cells, bands, i, op_name, plmn) {
 
 	printf "{\"ok\":true,\"mode\":%s,\"mode_pref\":%s,\"state\":%s,\"sim\":%s", json_quote(decide_mode()), js(mode_pref), js(state), js(sim)
 	printf ",\"operator\":{\"name\":%s,\"plmn\":%s}", js(op_name), js(plmn)
-	printf ",\"modem\":{\"vendor\":%s,\"model\":%s,\"firmware\":%s,\"imei\":%s,\"port\":%s}", js(vendor), js(model), js(firmware), js(imei), js(port)
+	printf ",\"modem\":{\"vendor\":%s,\"model\":%s,\"firmware\":%s,\"imei\":%s,\"imsi\":%s,\"iccid\":%s,\"port\":%s}", js(vendor), js(model), js(firmware), js(imei), js(imsi), js(iccid), js(port)
 	printf ",\"bands\":[%s],\"cells\":[%s]}\n", bands, cells
 }
 
@@ -597,6 +618,10 @@ function emit_bands() {
 		parse_cpin(line)
 	else if (section == "CGSN")
 		parse_cgsn(line)
+	else if (section == "CIMI")
+		parse_cimi(line)
+	else if (section == "QCCID")
+		parse_qccid(line)
 	else if (section == "CPMS")
 		parse_cpms(line)
 	else if (section == "CMGL")

@@ -108,7 +108,7 @@ The dashboard depends on sms-tool (SMS + AT commands), which the step above alre
 
 ## Privacy & Security
 
-- IMEI is masked by default, shown in full only after you press Show, so it stays out of screenshots. The reveal is per browser session and nothing is stored. The plugin only reads the IMEI and has no way to change it.
+- IMEI, IMSI, and ICCID are masked by default, shown in full only after you press Show, so they stay out of screenshots. The reveal is per browser session and nothing is stored. The plugin only reads these identifiers and has no way to change them.
 - Phone numbers are partially masked until you expand a message, keeping login codes and numbers out of screenshots.
 - You can send your own AT commands from the AT Commands tab. Only letters, numbers, and common punctuation get through, every request is handled by rpcd on your own router, and none of the commands or modem data ever leave the device.
 
@@ -116,7 +116,7 @@ The dashboard depends on sms-tool (SMS + AT commands), which the step above alre
 
 ### Reading Information From the Modem for the Overview Tab
 
-Everything on the Overview tab starts as an AT command. Every few seconds (5 by default, adjustable in Settings), the dashboard asks the modem a handful of questions over the serial port and turns the answers into what you see on the page. The big one is AT+QENG="servingcell": it tells the modem "describe the cell tower you're connected to right now," and the reply contains the connection type (5G SA, 5G NSA, or 4G LTE), signal strength numbers like SINR/RSRP/RSRQ that get drawn as the signal bars, operator name, and cell details. The other commands fill in the rest: AT+QSPN and AT+COPS? for who you're on, AT+QNWPREFCFG to show which bands are enabled and which ones can be offered as check boxes, ATI/AT+CPIN?/AT+CGSN for modem model, firmware, SIM status, and IMEI. The dashboard reads all of this but never changes anything with these commands. It just reports what the modem tells it, so nothing on the Overview tab can alter your connection.
+Everything on the Overview tab starts as an AT command. Every few seconds (5 by default, adjustable in Settings), the dashboard asks the modem a handful of questions over the serial port and turns the answers into what you see on the page. The big one is AT+QENG="servingcell": it tells the modem "describe the cell tower you're connected to right now," and the reply contains the connection type (5G SA, 5G NSA, or 4G LTE), signal strength numbers like SINR/RSRP/RSRQ that get drawn as the signal bars, operator name, and cell details. The other commands fill in the rest: AT+QSPN and AT+COPS? for who you're on, AT+QNWPREFCFG to show which bands are enabled and which ones can be offered as check boxes, ATI/AT+CPIN?/AT+CGSN/AT+CIMI/AT+QCCID for modem model, firmware, SIM status, IMEI, IMSI, and ICCID. The dashboard reads all of this but never changes anything with these commands. It just reports what the modem tells it, so nothing on the Overview tab can alter your connection.
 
 | Feature | AT Command(s) |
 |---------|---------------|
@@ -130,6 +130,8 @@ Everything on the Overview tab starts as an AT command. Every few seconds (5 by 
 | Temperature | AT+QTEMP |
 | Model, firmware, SIM status | ATI, AT+CPIN? |
 | IMEI | AT+CGSN |
+| IMSI | AT+CIMI |
+| ICCID | AT+QCCID |
 | Messages | AT+CMGL=4 in PDU mode, then decoded in your browser; how full the message store is comes from AT+CPMS? |
 
 ### Writing to the Modem: Band Selection Check Boxes and USB Network Mode Switching
