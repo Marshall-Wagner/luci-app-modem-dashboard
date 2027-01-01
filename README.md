@@ -74,7 +74,7 @@ The packages are .apk files. X-WRT 26.x and OpenWrt 25.12 or newer use the apk p
 
 ### Before you install (DIY 5G hardware)
 
-On X-WRT with a Quectel 5G modem in raw_ip mode, the interface won't come up until [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) is running, because of a race condition in the qmi-qwan driver. If your router has no working internet yet, install its two packages first: the terminal qmi-guard and the LuCI app luci-app-qmi-guard. Use the copy-and-install steps in the qmi-guard section below, then run qmi-guard once over SSH to verify.
+On X-WRT with a Quectel 5G modem in raw_ip mode, the interface won't come up until [qmi-guard](https://github.com/Marshall-Wagner/qmi-guard) is running, because of a race condition in the qmi_wwan_q driver. If your router has no working internet yet, install its two packages first: the terminal qmi-guard and the LuCI app luci-app-qmi-guard. Use the copy-and-install steps in the qmi-guard section below, then run qmi-guard once over SSH to verify.
 
 > **No internet at first?** If you don't have internet after setting QMI mode or raw_ip mode, make the QMI interface (or configure it for raw_ip), then check the system logs for an error about the driver not creating the required files for the modem in raw_ip mode. To get the initial connection working, install qmi-guard (terminal version) and luci-app-qmi-guard (LuCI version) first. Once internet works, install sms-tool to fix the dependency issue, and the luci-app-modem-dashboard package installs without problems.
 
@@ -101,7 +101,7 @@ The dashboard depends on sms-tool (SMS + AT commands), which the step above alre
 
 ### qmi-guard (required for X-WRT with Quectel modems in raw_ip mode)
 
-On X-WRT, qmi-guard is required if you use a Quectel 5G modem in raw_ip mode. The qmi-qwan driver can't work with raw_ip mode on its own due to a race condition, so without qmi-guard running the interface never comes up, even though the modem itself stays detected on the USB bus the whole time. Install its two apks (qmi-guard-*.apk, luci-app-qmi-guard-*.apk) the same way: copy them to /tmp with scp -O, then install with apk add --allow-untrusted. Run qmi-guard once over SSH to verify. Full details, checks, and troubleshooting are in its [README](https://github.com/Marshall-Wagner/qmi-guard).
+On X-WRT, qmi-guard is required if you use a Quectel 5G modem in raw_ip mode. The qmi_wwan_q driver can't work with raw_ip mode on its own due to a race condition, so without qmi-guard running the interface never comes up, even though the modem itself stays detected on the USB bus the whole time. Install its two apks (qmi-guard-*.apk, luci-app-qmi-guard-*.apk) the same way: copy them to /tmp with scp -O, then install with apk add --allow-untrusted. Run qmi-guard once over SSH to verify. Full details, checks, and troubleshooting are in its [README](https://github.com/Marshall-Wagner/qmi-guard).
 
 > Note: installed packages do not survive a firmware reflash, so repeat these steps after flashing.
 
