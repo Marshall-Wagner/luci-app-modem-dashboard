@@ -13,7 +13,7 @@ This plugin gives you a browser-based interface to:
 
 No proprietary software required. Works on X-WRT and OpenWrt with LuCI.
 
-Verified working on X-WRT-docker 26.10_b202611201234 (Stonking).
+Verified working on X-WRT-docker 26.10_b202611201234 (Stonking) and on the December 12, 2026 build, 26.10_b202612121316.
 
 ## Screenshots
 
