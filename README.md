@@ -70,7 +70,7 @@ The modem's temperature, checked with AT+QTEMP when you ask for it and shown on 
 
 ## Installation
 
-The packages are .apk files. X-WRT 26.x / OpenWrt 24.10+ use the apk package manager. Replace 192.168.1.1 below with your router's LAN address.
+The packages are .apk files. X-WRT 26.x and OpenWrt 25.12 or newer use the apk package manager. OpenWrt 24.10 and older use opkg, so these packages won't install there. Replace 192.168.1.1 below with your router's LAN address.
 
 ### Before you install (DIY 5G hardware)
 
