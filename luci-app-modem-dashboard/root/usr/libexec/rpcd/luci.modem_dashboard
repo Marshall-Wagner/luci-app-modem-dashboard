@@ -3,9 +3,12 @@
 #
 # set_config, set_usbnet and at_command are the methods that change modem
 # settings. set_config and set_usbnet accept a fixed set of modes and validated
-# band lists; at_command sends whatever the user typed, as root, with only
-# whitespace trimmed. sms only lists messages, although the modem marks
-# unread ones as read when they are listed. Everything else only reads:
+# band lists; at_command sends whatever the user typed (up to 128 characters),
+# as root, with only whitespace trimmed. It also refuses AT+CMGF=/AT+CMGL=
+# while an sms listing is in progress or was interrupted, so those two commands
+# cannot fight method_sms over the message format. sms only lists messages,
+# although the modem marks unread ones as read when they are listed.
+# Everything else only reads:
 # AT+COPS=, AT+CPMS= and AT+QNWCFG="up/down" are avoided on purpose because
 # the manual notes that they are saved permanently.
 
@@ -15,8 +18,10 @@ PARSER=${MODEM_DASHBOARD_PARSER:-/usr/libexec/modem-dashboard/parse.awk}
 
 AT_TIMEOUT=4
 # The status sweep sends about ten commands in a row; on an unresponsive modem
-# that would otherwise take longer than the rpcd/ubus call timeout allows.
-STATUS_TIMEOUT=2
+# that would otherwise take longer than the rpcd/ubus call timeout allows. 3 s
+# rather than 2 because AT+QCAINFO and AT+QNWCFG can legitimately be slow on a
+# live modem, and a timed-out command is cached for the whole status TTL.
+STATUS_TIMEOUT=3
 SMS_TIMEOUT=8
 PROBE_TIMEOUT=2
 STATUS_TTL=2
@@ -26,10 +31,11 @@ json_error() {
 	printf '{"ok":false,"error":"%s"}\n' "$1"
 }
 
-# Escape a string for embedding in JSON: flatten CR/LF so multi-line modem
-# replies stay valid, then escape backslash and double quote.
+# Escape a string for embedding in JSON: flatten CR/LF and drop the other C0
+# control characters (which would make the output invalid JSON), then escape
+# backslash and double quote.
 json_escape() {
-	printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g;s/"/\\"/g'
+	printf '%s' "$1" | tr -d '\r\n\001-\010\013\014\016-\037' | sed 's/\\/\\\\/g;s/"/\\"/g'
 }
 
 at_send() { # <timeout> <port> <command>
@@ -133,8 +139,11 @@ acquire_lock() {
 		sleep 1
 	done
 	echo $$ > "$STATE_DIR/lock/pid"
-	trap release_lock EXIT
-	trap 'release_lock; exit 1' INT TERM
+	# The sms flag is cleared too: if method_sms is killed between setting it
+	# and restoring the message format, a stale flag would otherwise block
+	# AT+CMGF=/AT+CMGL= forever.
+	trap 'release_lock; rm -f "$STATE_DIR/sms_in_progress"' EXIT
+	trap 'release_lock; rm -f "$STATE_DIR/sms_in_progress"; exit 1' INT TERM
 	return 0
 }
 
@@ -144,7 +153,11 @@ status_is_fresh() {
 	case "$stamp" in
 	''|*[!0-9]*) return 1 ;;
 	esac
-	[ $(( $(date +%s) - stamp )) -lt "$STATUS_TTL" ]
+	now=$(date +%s)
+	# A timestamp from the future (clock stepped backwards, e.g. an NTP sync on
+	# boot) would otherwise keep the cache "fresh" forever.
+	[ "$stamp" -le "$now" ] || return 1
+	[ $(( now - stamp )) -lt "$STATUS_TTL" ]
 }
 
 check_ready() {
@@ -223,7 +236,10 @@ method_status() {
 			at_send "$STATUS_TIMEOUT" "$port" 'AT+QNWCFG="nr5g_cell_id"'
 			;;
 		esac
-	} | awk -v port="$port" -f "$PARSER" > "$STATE_DIR/status.json"
+	# Write to a temp file and rename: the fresh-cache fast path cats this file
+	# without holding the lock, so it must never see a half-written status.
+	} | awk -v port="$port" -f "$PARSER" > "$STATE_DIR/status.json.tmp" \
+		&& mv "$STATE_DIR/status.json.tmp" "$STATE_DIR/status.json"
 
 	date +%s > "$STATE_DIR/status.ts"
 	cat "$STATE_DIR/status.json"
@@ -508,10 +524,13 @@ method_at_command() {
 
 	# Strip leading/trailing whitespace and any embedded newlines so the JSON
 	# echo below stays valid. No other filtering: whatever is typed is sent.
-	cmd=$(printf '%s' "$cmd" | tr -d '\r\n')
+	cmd=$(printf '%s' "$cmd" | tr '\r\n' '  ')
 	cmd=$(printf '%s' "$cmd" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
 
 	[ -n "$cmd" ] || { json_error empty; return 0; }
+	# Sanity cap only; this runs as root, so the command box is effectively a
+	# console for the modem.
+	[ "${#cmd}" -le 128 ] || { json_error invalid; return 0; }
 
 	check_ready || return 0
 
@@ -519,6 +538,17 @@ method_at_command() {
 		json_error busy
 		return 0
 	}
+
+	# AT+CMGF=/AT+CMGL= would fight method_sms over the message format, so they
+	# are refused while a listing is in progress or was interrupted by a kill.
+	case "$cmd" in
+	AT+CMGF=*|AT+CMGL=*)
+		if [ -e "$STATE_DIR/sms_in_progress" ]; then
+			json_error busy
+			return 0
+		fi
+		;;
+	esac
 
 	port=$(find_port) || {
 		json_error no_port
